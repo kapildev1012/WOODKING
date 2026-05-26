@@ -70,7 +70,7 @@ const addProduct = async(req, res) => {
             if (!img || !img.path) return null;
             const uploaded = await cloudinary.uploader.upload(img.path, {
                 resource_type: "image",
-                folder: "zippin_products",
+                folder: "woodking_products",
             });
             return uploaded.secure_url;
         };

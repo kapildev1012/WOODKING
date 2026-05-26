@@ -22,10 +22,10 @@ const Contact = () => {
             hamirpur <br /> Himachal Pradesh, India
           </p>
           <p className=" text-gray-500">
-            Tel: 9765550132 <br /> Email: zippin@forever.com
+            Tel: 8988310115 <br /> Email: satishfeb08@gmail.com
           </p>
           <p className="font-semibold text-xl text-gray-600">
-            Careers at ZIPPIN
+            Careers at WOODKING
           </p>
           <p className=" text-gray-500">
             Learn more about our teams and job openings.

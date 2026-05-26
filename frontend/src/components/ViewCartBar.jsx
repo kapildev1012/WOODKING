@@ -18,7 +18,7 @@ const ViewCartBar = () => {
   } = useContext(ShopContext);
 
   const navigate = useNavigate();
-  const location = useLocation(); // ✅ get current route
+  const location = useLocation();
 
   const [offerTime, setOfferTime] = useState(getRandomTime());
   const [secondsLeft, setSecondsLeft] = useState(offerTime);
@@ -56,8 +56,7 @@ const ViewCartBar = () => {
   };
 
   const timerPercent = ((offerTime - secondsLeft) / offerTime) * 100;
-  const timerColor = secondsLeft <= 60 ? "text-orange-400" : "text-green-400";
-  const pulseEffect = secondsLeft <= 60 ? "animate-pulse" : "";
+  const timerColor = secondsLeft <= 60 ? "text-red-400" : "text-green-400";
 
   const handleCartClick = (e) => {
     e.stopPropagation();
@@ -80,7 +79,6 @@ const ViewCartBar = () => {
   const images = getCartImages();
 
   const handleBarClick = () => {
-    // 👇 Prevent toggle if on cart page or cart is empty
     if (totalItems > 0 && location.pathname !== "/cart") {
       setShowSummary((prev) => !prev);
     }
@@ -88,239 +86,218 @@ const ViewCartBar = () => {
 
   return (
     <AnimatePresence>
-      <motion.div
-        onClick={handleBarClick}
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 100, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 220, damping: 20 }}
-        className={`fixed bottom-4 left-4 right-4 z-[999] bg-black/90 backdrop-blur-md border border-gray-700 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.5)] px-4 py-3 flex flex-col cursor-pointer block md:hidden ${
-          totalItems > 0 ? "hover:bg-black/95 transition-all duration-300" : ""
-        }`}
-      >
-        <div className="flex items-center justify-between gap-3 w-full flex-wrap">
+      {/* ⚠️ Hide ViewCartBar on /cart route to avoid redundancy */}
+      {location.pathname !== "/cart" && (
+        <motion.div
+          onClick={handleBarClick}
+          initial={{ y: 100, x: "-50%", opacity: 0 }}
+          animate={{ y: 0, x: "-50%", opacity: 1 }}
+          exit={{ y: 100, x: "-50%", opacity: 0 }}
+          transition={{ type: "spring", stiffness: 220, damping: 20 }}
+          className="fixed bottom-6 z-[999] w-[92vw] max-w-[500px] cursor-pointer flex flex-col gap-2 p-1.5"
+          style={{
+            left: "50%",
+            borderRadius: "100px",
+            border: "1px solid rgba(212, 175, 55, 0.35)",
+            background: "rgba(10, 8, 6, 0.95)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            boxShadow: "0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 20px rgba(212, 175, 55, 0.15)",
+            transition: "all 0.3s ease",
+          }}
+        >
           {totalItems === 0 ? (
-            <div className="flex items-center justify-between w-full flex-wrap gap-3">
+            /* ══════════════════════════════════════════
+               EMPTY STATE CAPSULE
+            ══════════════════════════════════════════ */
+            <div className="flex items-center justify-between w-full pl-3 pr-2 py-1 gap-4">
               <div className="flex items-center gap-3">
                 <img
                   src={emptyCartImg}
                   alt="Empty Cart"
-                  className="w-10 h-10 rounded-full object-cover"
+                  className="w-8 h-8 rounded-full object-cover border border-white/10"
                 />
                 <div className="text-left">
-                  <p className="text-red-400 font-semibold text-sm">
-                    Your cart is empty
+                  <p className="text-red-400 font-bold text-xs leading-none">
+                    Cart is empty
                   </p>
-                  <p className="text-gray-400 text-xs">
-                    Add something to Order :)
+                  <p className="text-white/40 text-[10px] mt-1 leading-none font-sans">
+                    Explore our eco-friendly materials
                   </p>
                 </div>
               </div>
               <button
                 onClick={handleSelectItems}
-                className="bg-green-600 hover:bg-green-700 text-white text-xs px-4 py-2 rounded-full shadow transition duration-200"
+                style={{
+                  padding: "6px 16px",
+                  borderRadius: "100px",
+                  fontSize: "11px",
+                  fontWeight: "700",
+                  color: "#120C08",
+                  background: "linear-gradient(135deg, #D4AF37, #E5C158)",
+                  boxShadow: "0 2px 8px rgba(212,175,55,0.25)",
+                  border: "none",
+                  cursor: "pointer",
+                }}
               >
-                Select Items
+                Explore
               </button>
             </div>
           ) : (
-            <>
-              <div className="relative w-[80px] h-10 flex-shrink-0">
-                {images.map((img, idx) => (
-                  <img
-                    key={idx}
-                    src={img}
-                    alt="cart item"
-                    className={`w-9 h-9 rounded-full object-cover border-2 border-white absolute top-0 transition-transform duration-200 hover:scale-105 ${
-                      idx === 0
-                        ? "left-0 z-30"
-                        : idx === 1
-                        ? "left-5 z-20"
-                        : "left-10 z-10"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-white text-[15px] font-bold leading-tight truncate">
-                  View Cart
-                </p>
-                <p className="text-xs text-gray-300 truncate">
-                  {totalItems} {totalItems === 1 ? "item" : "items"} •{" "}
-                  {currency}
-                  {totalAmount}
-                </p>
-              </div>
-
-              <div
-                className={`flex items-center gap-2 px-2 py-1 rounded-xl text-xs font-semibold border relative ${
-                  secondsLeft <= 60
-                    ? "bg-orange-900/20 border-orange-400"
-                    : "bg-green-900/20 border-green-400"
-                } ${pulseEffect} transition-all duration-300`}
-              >
-                <div className="relative w-6 h-6" title="Limited-time offer">
-                  <svg className="absolute top-0 left-0 w-6 h-6">
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="rgba(255,255,255,0.1)"
-                      strokeWidth="2"
-                      fill="none"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke={secondsLeft <= 60 ? "#f97316" : "#22c55e"}
-                      strokeWidth="2"
-                      fill="none"
-                      strokeDasharray="62.8"
-                      strokeDashoffset={`${62.8 - (62.8 * timerPercent) / 100}`}
-                      strokeLinecap="round"
-                      transform="rotate(-90 12 12)"
-                    />
-                  </svg>
-                  <FaGift
-                    className={`absolute top-[4px] left-[4px] text-[13px] ${
-                      secondsLeft <= 60 ? "text-orange-400" : "text-green-400"
-                    }`}
-                  />
-                </div>
-                <span className={`${timerColor} truncate`}>
-                  {formatTime(secondsLeft)}
-                </span>
-              </div>
-
-              <FaChevronRight className="text-white text-lg flex-shrink-0" />
-            </>
-          )}
-        </div>
-
-        {/* Progress Bar */}
-        {totalItems > 0 && (
-          <div className="mt-2 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
-            <motion.div
-              className={`h-full ${
-                secondsLeft <= 60 ? "bg-orange-500" : "bg-green-500"
-              }`}
-              style={{ width: `${timerPercent}%` }}
-              transition={{ duration: 1 }}
-            />
-          </div>
-        )}
-
-        {/* Summary Popup */}
-        <AnimatePresence>
-          {showSummary && location.pathname !== "/cart" && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3 }}
-              className="relative mt-3 bg-zinc-900/80 border border-gray-700 rounded-xl px-4 py-5 text-sm text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-lg overflow-hidden"
-            >
-              {/* Pulse animated ring */}
-              <div className="absolute -inset-1 bg-gradient-to-br from-green-500/20 via-transparent to-transparent rounded-xl blur-md animate-pulse pointer-events-none z-0" />
-
-              {/* Offer Timer with Circle */}
-              <div className="flex items-center justify-between mb-4 z-10 relative">
-                <div className="flex items-center gap-2">
-                  <div className="relative w-8 h-8">
-                    <svg className="absolute top-0 left-0 w-8 h-8 rotate-[-90deg]">
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r="14"
-                        stroke="rgba(255,255,255,0.1)"
-                        strokeWidth="2"
-                        fill="none"
-                      />
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r="14"
-                        stroke="#10B981"
-                        strokeWidth="2"
-                        fill="none"
-                        strokeDasharray="88"
-                        strokeDashoffset={`${88 - (88 * timerPercent) / 100}`}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <FaGift className="absolute top-[6px] left-[6px] text-green-400 text-[15px]" />
-                  </div>
-                  <p className="text-green-400 font-semibold text-xs animate-pulse">
-                    {formatTime(secondsLeft)} left for this deal!
-                  </p>
-                </div>
-                <span className="text-[10px] text-zinc-400 uppercase tracking-wide">
-                  Limited Time Offer
-                </span>
-              </div>
-
-              {/* 1. Item Count + Overlapping Photos */}
-              <div className="flex items-center gap-3 flex-wrap">
-                <p className="text-[15px] font-medium tracking-wide">
-                  <b>{totalItems}</b> {totalItems === 1 ? "item" : "items"} in
-                  your cart
-                </p>
-
-                {/* Overlapping Cart Item Images */}
-                <div className="relative flex items-center -space-x-3">
-                  {images.slice(0, 5).map((img, idx) => (
+            /* ══════════════════════════════════════════
+               ACTIVE STATE CAPSULE (Navbar Parallel)
+            ══════════════════════════════════════════ */
+            <div className="flex items-center justify-between w-full py-1 pl-3 pr-2 gap-3">
+              {/* Left: Overlapping item photos */}
+              <div className="flex items-center gap-2">
+                <div className="relative w-[56px] h-8 flex-shrink-0">
+                  {images.map((img, idx) => (
                     <img
                       key={idx}
                       src={img}
-                      alt="Cart Item"
-                      className="w-7 h-7 rounded-full border-2 border-white shadow-md object-cover"
-                      style={{ zIndex: 5 - idx }}
+                      alt="cart item"
+                      className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50 absolute top-0 transition-transform duration-200"
+                      style={{
+                        left: `${idx * 14}px`,
+                        zIndex: 10 - idx,
+                      }}
                     />
                   ))}
-                  {images.length > 5 && (
-                    <span className="w-7 h-7 rounded-full bg-zinc-800 text-xs text-white flex items-center justify-center border-2 border-white shadow">
-                      +{images.length - 5}
-                    </span>
-                  )}
                 </div>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-zinc-400 text-xs">Cart Total</span>
-                <span className="text-green-400 font-semibold text-lg tracking-wider drop-shadow-md">
-                  {currency}
-                  {totalAmount}
-                </span>
+
+              {/* Divider */}
+              <div style={{ width: "1px", height: "20px", background: "rgba(212,175, 55, 0.25)", flexShrink: 0 }} />
+
+              {/* Center: Cart Info */}
+              <div className="flex-1 min-w-0 text-left pl-1">
+                <p className="text-[#D4AF37] text-xs font-black leading-none tracking-wider font-serif">
+                  VIEW CART
+                </p>
+                <p className="text-[10px] text-white/60 truncate leading-none mt-1 font-sans font-medium">
+                  {totalItems} {totalItems === 1 ? "item" : "items"} • {currency}{totalAmount.toLocaleString("en-IN")}
+                </p>
               </div>
 
-              {/* Floating Tags */}
-              <div className="flex flex-wrap items-center gap-2 text-[10px] mt-4">
-                <span className="bg-green-800/30 border border-green-600 px-2 py-1 rounded-full text-green-300 shadow-inner backdrop-blur-sm">
-                  Fast Checkout
-                </span>
-                <span className="bg-orange-900/30 border border-orange-500 px-2 py-1 rounded-full text-orange-300 shadow-inner backdrop-blur-sm">
-                  Hot Deal
-                </span>
+              {/* Divider */}
+              <div style={{ width: "1px", height: "20px", background: "rgba(212,175, 55, 0.25)", flexShrink: 0 }} />
 
-                <span className="bg-sky-900/30 border border-sky-500 px-2 py-1 rounded-full text-sky-200 shadow-inner backdrop-blur-sm">
-                  Free Delivery
-                </span>
+              {/* Right: Countdown Timer */}
+              <div
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold border flex-shrink-0 ${
+                  secondsLeft <= 60
+                    ? "bg-red-950/20 border-red-500/50 text-red-300"
+                    : "bg-green-950/20 border-green-500/50 text-green-300"
+                }`}
+              >
+                <FaGift size={10} />
+                <span>{formatTime(secondsLeft)}</span>
               </div>
 
-              {/* Glowing CTA Button - Bottom */}
-              <div className="pt-8 z-10 relative">
-                <button
-                  onClick={handleCartClick}
-                  className="w-full flex justify-center items-center gap-2 text-sm font-bold uppercase bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-700 text-white px-6 py-2.5 rounded-full shadow-lg hover:shadow-green-600/400 transition-all duration-300 animate-[float_1s_ease-in-out_infinite]"
-                
-                  > Go to Cart <FaChevronRight className="text-white text-sm" />
-                </button>
-              </div>
-            </motion.div>
+              {/* Action Button */}
+              <button
+                onClick={handleCartClick}
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: "100px",
+                  fontSize: "11px",
+                  fontWeight: "800",
+                  color: "#120C08",
+                  background: "linear-gradient(135deg, #D4AF37, #E5C158)",
+                  boxShadow: "0 2px 10px rgba(212,175,55,0.3)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  border: "none",
+                  cursor: "pointer",
+                }}
+              >
+                Checkout <FaChevronRight size={8} />
+              </button>
+            </div>
           )}
-        </AnimatePresence>
-      </motion.div>
+
+          {/* Detailed Summary Popup (Expanding vertically) */}
+          <AnimatePresence>
+            {showSummary && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+                className="overflow-hidden w-full"
+              >
+                <div
+                  className="mt-2 mx-1 p-5 text-sm text-white relative rounded-3xl border border-[#D4AF37]/20"
+                  style={{
+                    background: "rgba(18, 14, 11, 0.95)",
+                  }}
+                >
+                  <div className="absolute -inset-1 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-transparent rounded-3xl blur-md pointer-events-none z-0" />
+
+                  <div className="flex items-center justify-between mb-4 z-10 relative">
+                    <div className="flex items-center gap-2">
+                      <FaGift className={secondsLeft <= 60 ? "text-red-400 animate-pulse" : "text-green-400"} />
+                      <p className={`font-bold text-xs ${timerColor} animate-pulse`}>
+                        {formatTime(secondsLeft)} left for this offer!
+                      </p>
+                    </div>
+                    <span className="text-[9px] text-[#D4AF37] uppercase tracking-wider font-bold">
+                      Limited Time Offer
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between z-10 relative mb-4">
+                    <p className="text-white text-xs font-semibold leading-relaxed">
+                      {totalItems} {totalItems === 1 ? "item" : "items"} in cart
+                    </p>
+                    <div className="relative flex items-center -space-x-2">
+                      {images.map((img, idx) => (
+                        <img
+                          key={idx}
+                          src={img}
+                          alt="Cart Item"
+                          className="w-6 h-6 rounded-full border border-white/30 shadow object-cover"
+                          style={{ zIndex: 5 - idx }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/5 pt-3 mb-4 z-10 relative">
+                    <span className="text-white/40 text-xs">Cart Total</span>
+                    <span className="text-[#D4AF37] font-black text-base font-serif">
+                      {currency}{totalAmount.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+
+                  {/* Promo Tags */}
+                  <div className="flex flex-wrap items-center gap-2 text-[9px] z-10 relative">
+                    <span className="bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded-full text-green-300">
+                      Fast Checkout
+                    </span>
+                    <span className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2 py-0.5 rounded-full text-[#D4AF37]">
+                      Hot Deal
+                    </span>
+                    <span className="bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full text-sky-200">
+                      Free Advisory Delivery
+                    </span>
+                  </div>
+
+                  <div className="pt-5 z-10 relative">
+                    <button
+                      onClick={handleCartClick}
+                      className="w-full flex justify-center items-center gap-2 text-xs font-bold uppercase bg-gradient-to-r from-[#D4AF37] to-[#E5C158] hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] text-black py-2.5 rounded-full shadow transition-all duration-300"
+                    >
+                      Go to Cart <FaChevronRight size={10} />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      )}
     </AnimatePresence>
   );
 };

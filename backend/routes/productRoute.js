@@ -1,5 +1,5 @@
 import express from "express";
-import { addProduct } from "../controllers/productController.js";
+import { addProduct, listProducts, removeProduct, singleProduct } from "../controllers/productController.js";
 import upload from "../middleware/multer.js";
 import adminAuth from "../middleware/adminAuth.js";
 
@@ -16,5 +16,8 @@ router.post(
     ]),
     addProduct
 );
+router.get("/list", listProducts);
+router.post("/remove", adminAuth, removeProduct);
+router.post("/single", singleProduct);
 
 export default router;

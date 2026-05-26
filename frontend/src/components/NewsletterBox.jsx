@@ -83,7 +83,7 @@ const NewsletterBox = () => {
           <FaFacebookF /> Facebook
         </a>
         <a
-          href="https://wa.me/917650965133"
+          href="https://wa.me/918988310115"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 bg-green-500 text-white px-3 py-2 text-sm rounded-full shadow hover:scale-105 transition"

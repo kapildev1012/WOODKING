@@ -128,7 +128,16 @@ const [topSellingItems, setTopSellingItems] = useState([]);
           }
         });
         setUniqueUsers(Object.values(usersMap));
-      } else toast.error(data.message);
+        setUniqueUsers(Object.values(usersMap));
+      } else {
+        // If it's an auth error, clear the broken token and force a logout
+        if (data.message.includes("invalid signature") || data.message.includes("Not Authorized")) {
+          localStorage.removeItem('token');
+          window.location.reload();
+        } else {
+          toast.error(data.message);
+        }
+      }
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -141,9 +150,10 @@ const [topSellingItems, setTopSellingItems] = useState([]);
   }, [token]);
 
   useEffect(() => {
+    // Increased polling interval to 10 seconds to prevent spamming the backend
     const interval = setInterval(() => {
-      fetchAllOrders();
-    }, 1000);
+      if (token) fetchAllOrders();
+    }, 10000);
     return () => clearInterval(interval);
   }, [token]);
 
@@ -520,7 +530,7 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                 <div style={{ textAlign: "center", marginBottom: "10px" }}>
                   <img
                     src="/logo.png"
-                    alt="zippin"
+                    alt="woodking"
                     width="50"
                     style={{ marginBottom: "6px" }}
                   />
@@ -531,7 +541,7 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                       fontSize: "12px",
                     }}
                   >
-                    ZIPPIN PRIVATE LIMITED
+                    WOODKING PRIVATE LIMITED
                   </p>
                   <p>4th Floor, New Excelsior Building</p>
                   <p>Amrit Keshav Marg, Fort, Mumbai - 400001</p>
@@ -556,7 +566,7 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                     minute: "2-digit",
                   })}
                 </p>
-                <p>Partner : Zippin Admin</p>
+                <p>Partner : WoodKing Admin</p>
                 <p
                   style={{ borderTop: "1px dashed #000", margin: "6px 0" }}
                 ></p>
@@ -754,7 +764,7 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                           letterSpacing: "0.3px",
                         }}
                       >
-                        THANK YOU FOR VISITING ZIPPIN
+                        THANK YOU FOR VISITING WOODKING
                       </p>
                     </>
                   );

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -8,6 +8,9 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import SearchBar from "./components/SearchBar";
 import ViewCartBar from "./components/ViewCartBar";
+import LoadingScreen from "./components/LoadingScreen";
+import Chatbot from "./components/Chatbot";
+import ScrollToTop from "./components/ScrollToTop";
 
 // Pages
 import About from "./pages/About";
@@ -21,10 +24,16 @@ import PlaceOrder from "./pages/PlaceOrder";
 import Product from "./pages/Product";
 import Verify from "./pages/Verify";
 import CategoryPage from "./pages/CategoryPage";
+import RequestCall from "./pages/RequestCall";
 
 const App = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <>
+      <ScrollToTop />
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      
       {/* ✅ Toast Notification */}
       <ToastContainer
         position="top-center"
@@ -42,7 +51,7 @@ const App = () => {
       <SearchBar />
 
       {/* ✅ Main Routes */}
-      <div className="px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
+      <div className="pt-24 sm:pt-28 md:pt-32 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<Collection />} />
@@ -55,6 +64,7 @@ const App = () => {
           <Route path="/orders" element={<Orders />} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/category/:categoryName" element={<CategoryPage />} />
+          <Route path="/request-call" element={<RequestCall />} />
         </Routes>
 
         <Footer />
@@ -62,6 +72,9 @@ const App = () => {
 
       {/* ✅ Floating Cart Access */}
       <ViewCartBar />
+
+      {/* ✅ Global AI Chatbot Assistant */}
+      <Chatbot />
     </>
   );
 };

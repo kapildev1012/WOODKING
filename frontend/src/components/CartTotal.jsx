@@ -84,7 +84,7 @@ const CartTotal = () => {
           <p>Delivery estimated in 30 minutes</p>
           <p>Easy returns & refunds</p>
           <p>Tax Included: 5%</p>
-          <p>Customer support: +91-99999-99999</p>
+          <p>Customer support: +91-89883-10115</p>
         </div>
 
         {/* Rating Section */}

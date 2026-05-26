@@ -338,7 +338,7 @@ const Orders = () => {
 
           <div className="flex justify-center mt-6">
             <a
-              href="https://wa.me/917650965133"
+              href="https://wa.me/918988310115"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition"

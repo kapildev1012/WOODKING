@@ -1,20 +1,35 @@
 import React from "react";
-import Hero from "../components/Hero";
-import LatestCollection from "../components/LatestCollection";
-import BestSeller from "../components/BestSeller";
-import OurPolicy from "../components/OurPolicy";
-import NewsletterBox from "../components/NewsletterBox";
-import CategoryList from "../components/CategoryList"; // ✅ new import
+import HeroSection from "../components/home/HeroSection";
+import InfiniteMarquee from "../components/home/InfiniteMarquee";
+import ProductCategoriesGrid from "../components/home/ProductCategoriesGrid";
+import FeaturedProducts from "../components/home/FeaturedProducts";
+import CostEstimator from "../components/home/CostEstimator";
+import FounderTeaser from "../components/home/FounderTeaser";
+import QuerySection from "../components/home/QuerySection";
 
 const Home = () => {
   return (
-    <div>
-      <Hero />
-      <CategoryList /> {/* ✅ Inserted below Hero */}
-      <LatestCollection />
-      <BestSeller />
-      <OurPolicy />
-      <NewsletterBox />
+    <div className="flex flex-col gap-4">
+      {/* 1. Dark Parallax Hero Section (Slideshow Images Restored) */}
+      <HeroSection />
+
+      {/* 2. Infinite Brand Marquee (Looping Ticker) */}
+      <InfiniteMarquee />
+
+      {/* 3. 10-Category Asymmetric Product Grid (Light Contrast White/Black/Gold Theme with Photos) */}
+      <ProductCategoriesGrid />
+
+      {/* 3.5 Featured Products Grid */}
+      <FeaturedProducts />
+
+      {/* 4. Deeply Personal Founder & Author Story (Signature & Portrait) */}
+      <FounderTeaser />
+
+      {/* 5. Interactive Smart Cost Estimator (Math Equations Engine) */}
+      <CostEstimator />
+
+      {/* 6. Robust Consultation Booking & Inquiry Section (FAQ + WhatsApp Engine) */}
+      <QuerySection />
     </div>
   );
 };

@@ -18,26 +18,25 @@ const About = () => {
         />
         <div className="flex flex-col justify-center gap-6 md:w-2/4 text-gray-600">
           <p>
-            Welcome to Zippin , your ultimate online shopping destination for
-            everything you need! We are dedicated to providing our customers
-            with a seamless and enjoyable shopping experience by offering a wide
-            range of high-quality products, from fashion and electronics to home
-            goods and beauty essentials. At Zippin, we strive to deliver
-            exceptional value, a vast selection, and superior customer service.
+            Welcome to WoodKing, your ultimate destination for premium 
+            mountain construction and luxury architectural materials! We are dedicated 
+            to providing our clients with a seamless building experience by offering a wide
+            range of high-quality products, from structural steel and cement to imported 
+            Deodar wood and premium modular kitchens. At WoodKing, we strive to deliver
+            exceptional structural integrity, a vast selection of interior finishes, and superior service.
           </p>
           <p>
             Since our inception, we've worked tirelessly to curate a diverse
-            selection of high-quality products that cater to every taste and
-            preference. From fashion and beauty to electronics and home
-            essentials, we offer an extensive collection sourced from trusted
-            brands and suppliers.
+            selection of high-quality building materials that cater to every architectural
+            preference. From foundational strength to aesthetic beauty, we offer an extensive 
+            collection sourced from trusted global brands and local master craftsmen.
           </p>
           <b className="text-gray-800">Our Mission</b>
           <p>
-            Our mission at zippin is to empower customers with choice,
-            convenience, and confidence. We're dedicated to providing a seamless
-            shopping experience that exceeds expectations, from browsing and
-            ordering to delivery and beyond.
+            Our mission at WoodKing is to empower homeowners with choice,
+            durability, and confidence. We're dedicated to providing a seamless
+            construction experience that exceeds expectations, from planning and
+            sourcing to the final structural handover and beyond.
           </p>
         </div>
       </div>

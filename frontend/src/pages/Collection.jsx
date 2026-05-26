@@ -203,38 +203,12 @@ return (
 
 const SubCategoryFilter = ({ subCategory, setSubCategory }) => {
   const groupedSubcategories = {
-    Sweets: ["Dry Sweets", "Bengali Sweets", "Milk Sweets", "Laddu", "Barfi"],
-    Namkeen: ["Sev", "Mixture", "Chakli", "Chivda"],
-    Snacks: ["Samosa", "Kachori", "Pakoda"],
-    Beverages: ["Lassi", "Chaas", "Milkshake", "Soft Drinks"],
-    Bakery: ["Cake", "Pastry", "Cookies", "Toast"],
-    "Soups & Starters": ["Soups", "Starters"],
-    "Main Course": ["Paneer", "Dal", "Veg Curries", "Kofta", "Thali"],
-    Breads: ["Roti", "Naan", "Paratha", "Kulcha"],
-    "Rice and Biryani": ["Veg Biryani", "Jeera Rice", "Plain Rice", "Pulao"],
-    "South Indian": ["Dosa", "Idli", "Vada", "Uttapam"],
-    Chinese: ["Manchurian", "Chowmein", "Chilli Paneer"],
-    "Fried Rice and Noodles": [
-      "Veg Fried Rice",
-      "Hakka Noodles",
-      "Schezwan Rice",
-    ],
-    "Pizza and Pasta": [
-      "Veg Pizza",
-      "Cheese Pizza",
-      "White Sauce Pasta",
-      "Red Sauce Pasta",
-    ],
-    "Burgers and Sandwiches": [
-      "Veg Burger",
-      "Grilled Sandwich",
-      "Club Sandwich",
-    ],
-    "Snacks and Chaat": ["Pani Puri", "Bhel", "Dahi Puri", "Sev Puri"],
-    Momos: ["Steamed", "Fried", "Tandoori"],
-    Accompaniments: ["Raita", "Salad", "Papad"],
-    Desserts: ["Gulab Jamun", "Rasgulla", "Ice Cream", "Halwa"],
-    "Drinks (Beverages)": ["Juice", "Cold Drink", "Shakes", "Mocktails"],
+    "Lumber & Timber": ["Deodar Wood", "Oak", "Pine", "Teak", "Premium Plywood"],
+    "Structural Materials": ["Premium Cement", "Steel TMT Bars", "Concrete Blocks", "Roofing Sheets"],
+    "Interior Finishes": ["Modular Kitchens", "Wall Tiles", "Floor Tiles", "Paints & Primers", "Veneer"],
+    "Doors & Windows": ["Flush Doors", "UPVC Windows", "Wooden Frames", "Toughened Glass"],
+    "Plumbing & Electrical": ["PVC Pipes", "Copper Wiring", "Designer Switches", "Bathroom Fittings"],
+    "Hardware & Tools": ["Premium Hinges", "Smart Locks", "Fasteners", "Power Tools"],
   };
 
   const handleSelect = (value, categoryName) => {
