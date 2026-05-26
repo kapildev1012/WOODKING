@@ -76,7 +76,7 @@ useEffect(() => {
 ]);
 
 return (
-  <div className="flex flex-col sm:flex-row gap-4 pt-4 bg-gray-00 min-h-screen px-4 relative">
+  <div className="flex flex-col sm:flex-row gap-4 pt-1 sm:pt-4 bg-gray-00 min-h-screen px-4 relative">
     {showFilter && (
       <div
         className="fixed inset-0 top-16 bg-black bg-opacity-40 z-40 sm:hidden"
@@ -85,39 +85,39 @@ return (
     )}
 
     {/* Mobile Filter Controls */}
-    <div className="block sm:hidden mt-6 mb-4 px-1 z-20">
+    <div className="block sm:hidden -mt-2 mb-4 z-20">
       <div className="flex gap-3 justify-between flex-wrap">
         {/* Apply Filters */}
-        <div className="flex items-center justify-between bg-purple-50 border border-purple-200 rounded-xl p-2 shadow-md flex-1 min-w-[48%]">
+        <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-2 shadow-sm flex-1 min-w-[48%]">
           <div className="flex items-center gap-2">
-            <FaSlidersH className="text-purple-600 text-lg" />
+            <FaSlidersH className="text-[#D4AF37] text-lg" />
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-purple-800">
+              <p className="text-sm font-semibold text-gray-900">
                 Apply Filters
               </p>
             </div>
           </div>
           <button
             onClick={() => setShowFilter(true)}
-            className="ml-2 px-4 py-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full font-medium text-xs shadow hover:from-purple-700 hover:to-indigo-700 transition-all"
+            className="ml-2 px-4 py-1 bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black rounded-full font-bold text-xs shadow-[0_2px_10px_rgba(212,175,55,0.3)] hover:shadow-[0_4px_15px_rgba(212,175,55,0.4)] transition-all"
           >
             Open
           </button>
         </div>
 
         {/* Reset Filters */}
-        <div className="flex items-center justify-between bg-red-50 border border-red-200 rounded-xl p-2 shadow-md flex-1 min-w-[48%]">
+        <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-2 shadow-sm flex-1 min-w-[48%]">
           <div className="flex items-center gap-2">
-            <FiRotateCcw className="text-red-600 text-lg" />
+            <FiRotateCcw className="text-gray-400 text-lg" />
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-red-800">
+              <p className="text-sm font-semibold text-gray-600">
                 Reset Filters
               </p>
             </div>
           </div>
           <button
             onClick={clearFilters}
-            className="ml-2 px-4 py-1 bg-gradient-to-r from-red-600 to-pink-500 text-white rounded-full font-medium text-xs shadow hover:from-red-700 hover:to-pink-600 transition-all"
+            className="ml-2 px-4 py-1 bg-gray-100 text-gray-700 rounded-full font-medium text-xs shadow-sm hover:bg-gray-200 transition-all"
           >
             Reset
           </button>

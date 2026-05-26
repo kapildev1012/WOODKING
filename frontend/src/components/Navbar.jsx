@@ -52,7 +52,7 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
+        const onScroll = () => setScrolled(window.scrollY > 0);
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
@@ -158,28 +158,28 @@ export default function Navbar() {
             <header className={`fixed top-4 left-1/2 -translate-x-1/2 z-[998] w-[88vw] sm:hidden transition-all duration-500 ${mobileOpen ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'}`}>
                 <div className="flex items-center justify-between w-full" style={{
                     padding: '8px 10px 8px 22px', borderRadius: '100px',
-                    border: scrolled ? '1px solid rgba(139,92,246,0.12)' : '1px solid transparent',
-                    background: scrolled ? 'rgba(255,250,240,0.95)' : 'transparent',
-                    backdropFilter: scrolled ? 'blur(20px)' : 'none', WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-                    boxShadow: scrolled ? '0 4px 30px rgba(139,92,246,0.1)' : 'none',
+                    border: scrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(255,255,255,0)',
+                    background: scrolled ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0)',
+                    backdropFilter: scrolled ? 'blur(20px) saturate(180%)' : 'blur(0px) saturate(100%)', WebkitBackdropFilter: scrolled ? 'blur(20px) saturate(180%)' : 'blur(0px) saturate(100%)',
+                    boxShadow: scrolled ? '0 4px 30px rgba(0,0,0,0.3)' : '0 4px 30px rgba(0,0,0,0)',
                     transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)',
                 }}>
                     <Link to="/" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} style={{ textDecoration: 'none' }}>
                         <span 
-                            className="text-[12px] font-black tracking-[0.2em] uppercase select-none font-serif" 
-                            style={{ color: '#000' }}
+                            className="text-[12px] font-black tracking-[0.2em] uppercase select-none font-serif transition-colors duration-500" 
+                            style={{ color: scrolled ? '#ffffff' : '#000000' }}
                         >
                             WoodKing
                         </span>
                     </Link>
                     <div className="flex items-center gap-2">
-                        <Link to="/cart" className="relative w-10 h-10 rounded-full flex items-center justify-center transition-colors" 
+                        <Link to="/cart" className="relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500" 
                             style={{ 
-                                background: 'rgba(0,0,0,0.05)',
-                                color: 'rgba(0,0,0,0.6)'
+                                background: scrolled ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
+                                color: scrolled ? '#ffffff' : 'rgba(0,0,0,0.6)'
                             }}
-                            onMouseEnter={e => e.currentTarget.style.color = '#000'}
-                            onMouseLeave={e => e.currentTarget.style.color = 'rgba(0,0,0,0.6)'}
+                            onMouseEnter={e => e.currentTarget.style.color = scrolled ? '#ffffff' : '#000000'}
+                            onMouseLeave={e => e.currentTarget.style.color = scrolled ? '#ffffff' : 'rgba(0,0,0,0.6)'}
                         >
                             <ShoppingCart size={16} />
                             {getCartCount() > 0 && (
@@ -188,15 +188,26 @@ export default function Navbar() {
                                 </span>
                             )}
                         </Link>
-                        <motion.button whileTap={{ scale: 0.88 }} onClick={() => setMobileOpen(true)} aria-label="Open menu"
-                            className="w-10 h-10 rounded-full flex items-center justify-center"
+                        <button 
+                            onClick={() => token ? navigate("/orders") : navigate("/login")}
+                            className="relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500" 
                             style={{ 
-                                background: 'rgba(0,0,0,0.05)', 
-                                border: '1px solid rgba(0,0,0,0.05)', 
-                                cursor: 'pointer',
-                                transition: 'all 0.4s'
+                                background: scrolled ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
+                                color: scrolled ? '#ffffff' : 'rgba(0,0,0,0.6)'
+                            }}
+                            onMouseEnter={e => e.currentTarget.style.color = scrolled ? '#ffffff' : '#000000'}
+                            onMouseLeave={e => e.currentTarget.style.color = scrolled ? '#ffffff' : 'rgba(0,0,0,0.6)'}
+                        >
+                            <User size={16} />
+                        </button>
+                        <motion.button whileTap={{ scale: 0.88 }} onClick={() => setMobileOpen(true)} aria-label="Open menu"
+                            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500"
+                            style={{ 
+                                background: scrolled ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)', 
+                                border: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.05)', 
+                                cursor: 'pointer'
                             }}>
-                            <Menu size={17} color="#000" strokeWidth={2.5} />
+                            <Menu size={17} color={scrolled ? "#ffffff" : "#000000"} strokeWidth={2.5} className="transition-colors duration-500" />
                         </motion.button>
                     </div>
                 </div>
@@ -213,8 +224,8 @@ export default function Navbar() {
                         animate={{ clipPath: 'inset(0 0 0% 0)' }}
                         exit={{ clipPath: 'inset(0 0 100% 0)' }}
                         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-                        className="fixed inset-0 z-[999] sm:hidden flex flex-col"
-                        style={{ background: '#F5E6D0' }}
+                        className="fixed inset-0 z-[1000] sm:hidden flex flex-col"
+                        style={{ background: '#FFFFFF' }}
                     >
                         {/* ── Rich background layers ── */}
                         {/* Grain */}
@@ -304,7 +315,7 @@ export default function Navbar() {
                                         onClick={e => handleNavClick(e, link.path, setMobileOpen)}
                                         onMouseEnter={() => setHovered(link.path)}
                                         onMouseLeave={() => setHovered(null)}
-                                        style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '10px 12px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '2px 0' }}
+                                        style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '12px 14px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '0px 0' }}
                                         onTouchStart={e => e.currentTarget.style.opacity = '0.5'}
                                         onTouchEnd={e => e.currentTarget.style.opacity = '1'}
                                         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.04)'; e.currentTarget.style.transform = 'translateX(6px)'; }}
@@ -329,7 +340,7 @@ export default function Navbar() {
 
                                             {/* Label */}
                                             <span style={{
-                                                fontSize: '1.85rem', fontWeight: 900, textTransform: 'uppercase',
+                                                fontSize: '1.15rem', fontWeight: 900, textTransform: 'uppercase',
                                                 fontFamily: 'var(--font-cormorant)',
                                                 letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1,
                                                 color: hovered === link.path ? 'rgba(0,0,0,0.4)' : '#1a1a1a',
@@ -374,7 +385,7 @@ export default function Navbar() {
                                             onClick={e => handleNavClick(e, "/orders", setMobileOpen)}
                                             onMouseEnter={() => setHovered("/orders")}
                                             onMouseLeave={() => setHovered(null)}
-                                            style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '10px 12px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '2px 0' }}
+                                            style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '12px 14px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '0px 0' }}
                                             onTouchStart={e => e.currentTarget.style.opacity = '0.5'}
                                             onTouchEnd={e => e.currentTarget.style.opacity = '1'}
                                             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.04)'; e.currentTarget.style.transform = 'translateX(6px)'; }}
@@ -388,7 +399,7 @@ export default function Navbar() {
                                                 style={{ display: 'flex', alignItems: 'center', gap: '12px', width: '100%' }}
                                             >
                                                 <span style={{ fontSize: '8.5px', fontWeight: 800, letterSpacing: '0.14em', color: hovered === "/orders" ? 'rgba(139,92,246,0.8)' : 'rgba(0,0,0,0.25)', lineHeight: 1, minWidth: '16px', flexShrink: 0, transition: 'color 0.2s' }}>06</span>
-                                                <span style={{ fontSize: '1.85rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "/orders" ? 'rgba(0,0,0,0.4)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Orders</span>
+                                                <span style={{ fontSize: '1.15rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "/orders" ? 'rgba(0,0,0,0.4)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Orders</span>
                                                 <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', flexShrink: 0, color: 'rgba(139,92,246,0.7)', opacity: hovered === "/orders" ? 1 : 0, transform: hovered === "/orders" ? 'translateX(0)' : 'translateX(8px)', transition: 'opacity 0.25s, transform 0.25s' }}>Track</span>
                                                 <ArrowUpRight size={16} strokeWidth={2.5} style={{ flexShrink: 0, color: 'rgba(139,92,246,0.7)', opacity: hovered === "/orders" ? 1 : 0, transform: hovered === "/orders" ? 'translate(1px,-1px)' : 'translate(0,0)', transition: 'opacity 0.2s, transform 0.2s' }} />
                                             </motion.div>
@@ -399,7 +410,7 @@ export default function Navbar() {
                                             onClick={() => { logout(); setMobileOpen(false); }}
                                             onMouseEnter={() => setHovered("logout")}
                                             onMouseLeave={() => setHovered(null)}
-                                            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '10px 12px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '2px 0' }}
+                                            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '12px 14px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '0px 0' }}
                                             onTouchStart={e => e.currentTarget.style.opacity = '0.5'}
                                             onTouchEnd={e => e.currentTarget.style.opacity = '1'}
                                             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.05)'; e.currentTarget.style.transform = 'translateX(6px)'; }}
@@ -413,7 +424,7 @@ export default function Navbar() {
                                                 style={{ display: 'flex', alignItems: 'center', gap: '12px', width: '100%' }}
                                             >
                                                 <span style={{ fontSize: '8.5px', fontWeight: 800, letterSpacing: '0.14em', color: hovered === "logout" ? 'rgba(239,68,68,0.8)' : 'rgba(0,0,0,0.25)', lineHeight: 1, minWidth: '16px', flexShrink: 0, transition: 'color 0.2s' }}>07</span>
-                                                <span style={{ fontSize: '1.85rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "logout" ? 'rgba(239,68,68,0.8)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Logout</span>
+                                                <span style={{ fontSize: '1.15rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "logout" ? 'rgba(239,68,68,0.8)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Logout</span>
                                                 <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', flexShrink: 0, color: 'rgba(239,68,68,0.7)', opacity: hovered === "logout" ? 1 : 0, transform: hovered === "logout" ? 'translateX(0)' : 'translateX(8px)', transition: 'opacity 0.25s, transform 0.25s' }}>Leave</span>
                                                 <LogOut size={16} strokeWidth={2.5} style={{ flexShrink: 0, color: 'rgba(239,68,68,0.7)', opacity: hovered === "logout" ? 1 : 0, transform: hovered === "logout" ? 'translate(1px,-1px)' : 'translate(0,0)', transition: 'opacity 0.2s, transform 0.2s' }} />
                                             </motion.div>
@@ -427,7 +438,7 @@ export default function Navbar() {
                                         onClick={e => handleNavClick(e, "/login", setMobileOpen)}
                                         onMouseEnter={() => setHovered("/login")}
                                         onMouseLeave={() => setHovered(null)}
-                                        style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '10px 12px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '2px 0' }}
+                                        style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', padding: '12px 14px', borderBottom: '1px solid rgba(0,0,0,0.06)', transition: 'all 0.25s ease', borderRadius: '12px', margin: '0px 0' }}
                                         onTouchStart={e => e.currentTarget.style.opacity = '0.5'}
                                         onTouchEnd={e => e.currentTarget.style.opacity = '1'}
                                         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.04)'; e.currentTarget.style.transform = 'translateX(6px)'; }}
@@ -441,7 +452,7 @@ export default function Navbar() {
                                             style={{ display: 'flex', alignItems: 'center', gap: '12px', width: '100%' }}
                                         >
                                             <span style={{ fontSize: '8.5px', fontWeight: 800, letterSpacing: '0.14em', color: hovered === "/login" ? 'rgba(139,92,246,0.8)' : 'rgba(0,0,0,0.25)', lineHeight: 1, minWidth: '16px', flexShrink: 0, transition: 'color 0.2s' }}>06</span>
-                                            <span style={{ fontSize: '1.85rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "/login" ? 'rgba(0,0,0,0.4)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Login</span>
+                                            <span style={{ fontSize: '1.15rem', fontWeight: 900, textTransform: 'uppercase', fontFamily: 'var(--font-cormorant)', letterSpacing: '-0.02em', lineHeight: 1.0, flex: 1, color: hovered === "/login" ? 'rgba(0,0,0,0.4)' : '#1a1a1a', transition: 'color 0.25s ease' }}>Login</span>
                                             <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', flexShrink: 0, color: 'rgba(139,92,246,0.7)', opacity: hovered === "/login" ? 1 : 0, transform: hovered === "/login" ? 'translateX(0)' : 'translateX(8px)', transition: 'opacity 0.25s, transform 0.25s' }}>My Account</span>
                                             <ArrowUpRight size={16} strokeWidth={2.5} style={{ flexShrink: 0, color: 'rgba(139,92,246,0.7)', opacity: hovered === "/login" ? 1 : 0, transform: hovered === "/login" ? 'translate(1px,-1px)' : 'translate(0,0)', transition: 'opacity 0.2s, transform 0.2s' }} />
                                         </motion.div>
@@ -483,21 +494,7 @@ export default function Navbar() {
                                     </a>
                                 </div>
 
-                                {/* Right */}
-                                <div style={{
-                                    display: 'flex', alignItems: 'center', gap: '6px',
-                                    padding: '6px 10px', borderRadius: '20px',
-                                    background: 'rgba(16,185,129,0.06)',
-                                    border: '1px solid rgba(16,185,129,0.15)',
-                                }}>
-                                    <span style={{ position: 'relative', width: '6px', height: '6px', display: 'inline-flex', flexShrink: 0 }}>
-                                        <span className="animate-ping" style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: '#34d399', opacity: 0.5 }} />
-                                        <span style={{ display: 'inline-flex', borderRadius: '50%', width: '6px', height: '6px', background: '#10b981' }} />
-                                    </span>
-                                    <span style={{ fontSize: '8.5px', color: 'rgba(5,150,105,0.9)', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
-                                        Accepting Projects
-                                    </span>
-                                </div>
+
                                 
                                 {/* Social links row */}
                                 <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>

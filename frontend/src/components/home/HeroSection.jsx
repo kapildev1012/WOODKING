@@ -18,11 +18,6 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen bg-white text-black overflow-hidden flex items-center -mt-4 pb-16">
       
-      {/* Soft Background Accent */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gray-50 to-transparent" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
-      </div>
 
       <div className="container mx-auto px-8 sm:px-12 md:px-24 relative z-10 w-full flex-grow flex items-center">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 w-full py-6">

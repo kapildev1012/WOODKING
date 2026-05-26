@@ -168,7 +168,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[340px] sm:w-[380px] bg-white rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] flex flex-col h-[540px] overflow-hidden border border-gray-100"
+            className="w-[calc(100vw-32px)] sm:w-[380px] bg-white rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] flex flex-col h-[calc(100vh-140px)] max-h-[540px] overflow-hidden border border-gray-100"
           >
             {/* 🌟 Premium Header */}
             <div className="bg-white p-5 flex justify-between items-center border-b border-gray-50 relative">
