@@ -19,11 +19,7 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen lg:min-h-[90vh] bg-[#FAFAFA] text-black overflow-hidden flex items-center pt-8 sm:pt-12 pb-16 lg:pb-0">
       
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-[20%] -right-[10%] w-[70%] h-[70%] rounded-full bg-gradient-to-b from-[#D4AF37]/5 to-transparent blur-3xl" />
-        <div className="absolute bottom-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-t from-gray-200/40 to-transparent blur-3xl" />
-      </div>
+
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10 w-full flex-grow flex items-center">
         <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8 w-full">
@@ -51,7 +47,7 @@ export default function HeroSection() {
               <span className="block font-light text-gray-800 mb-2">Mastering Woodwork</span>
               <span className="block">
                 <span className="font-light italic text-gray-700">with </span>
-                <span className="font-bold text-[#D4AF37] drop-shadow-sm">WoodKing</span>
+                <span className="font-bold text-[#D4AF37]">WoodKing</span>
               </span>
             </motion.h1>
             
@@ -71,13 +67,13 @@ export default function HeroSection() {
               className="flex flex-col sm:flex-row flex-wrap gap-4 w-full sm:w-auto justify-center lg:justify-start"
             >
               <Link to="/request-call" className="w-full sm:w-auto">
-                <button className="bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black px-8 py-3.5 uppercase text-xs font-bold tracking-widest hover:shadow-[0_8px_25px_rgba(212,175,55,0.4)] transition-all duration-300 rounded-full flex items-center justify-center gap-3 w-full sm:w-auto shadow-md">
+                <button className="bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black px-8 py-3.5 uppercase text-xs font-bold tracking-widest transition-all duration-300 rounded-full flex items-center justify-center gap-3 w-full sm:w-auto">
                   <PhoneCall size={16} /> Request Call
                 </button>
               </Link>
               <Link to="/collection" className="w-full sm:w-auto">
-                <button className="bg-white border border-gray-200 text-gray-900 px-8 py-3.5 uppercase text-xs font-bold tracking-widest hover:border-gray-900 transition-all duration-300 rounded-full flex items-center justify-center gap-3 w-full sm:w-auto shadow-sm group">
-                  Explore Timber <ArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform" />
+                <button className="bg-white border border-gray-200 text-gray-900 px-8 py-3.5 uppercase text-xs font-bold tracking-widest transition-all duration-300 rounded-full flex items-center justify-center gap-3 w-full sm:w-auto">
+                  Explore Timber <ArrowRight size={16} />
                 </button>
               </Link>
             </motion.div>
@@ -113,7 +109,7 @@ export default function HeroSection() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[560px] aspect-square sm:aspect-[5/4] lg:aspect-[4/3] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] bg-white p-2 sm:p-3"
+              className="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[560px] aspect-square sm:aspect-[5/4] lg:aspect-[4/3] rounded-[2rem] sm:rounded-[3rem] overflow-hidden bg-white p-2 sm:p-3"
             >
               <div className="w-full h-full rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden relative">
                 <AnimatePresence>
@@ -133,8 +129,8 @@ export default function HeroSection() {
                 {/* Elegant overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10" />
                 
-                <div className="absolute top-4 sm:top-6 right-4 sm:right-6 bg-white/90 backdrop-blur-md rounded-full py-2 px-4 flex items-center gap-2 shadow-xl">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_8px_#D4AF37]" />
+                <div className="absolute top-4 sm:top-6 right-4 sm:right-6 bg-white/90 backdrop-blur-md rounded-full py-2 px-4 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
                   <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-bold text-gray-900">{imageLabels[currentImage]}</span>
                 </div>
               </div>
