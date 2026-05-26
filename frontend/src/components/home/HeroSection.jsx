@@ -17,7 +17,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen lg:min-h-[90vh] bg-[#FAFAFA] text-black overflow-hidden flex items-center pt-8 sm:pt-12 pb-16 lg:pb-0">
+    <section className="relative min-h-screen lg:min-h-[90vh] bg-white text-black overflow-hidden flex items-center pt-8 sm:pt-12 pb-16 lg:pb-0">
       
 
 
