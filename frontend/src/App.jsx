@@ -9,7 +9,6 @@ import Navbar from "./components/Navbar";
 import SearchBar from "./components/SearchBar";
 import ViewCartBar from "./components/ViewCartBar";
 import LoadingScreen from "./components/LoadingScreen";
-import Chatbot from "./components/Chatbot";
 import ScrollToTop from "./components/ScrollToTop";
 
 // Pages
@@ -51,7 +50,7 @@ const App = () => {
       <SearchBar />
 
       {/* ✅ Main Routes */}
-      <div className="pt-24 sm:pt-28 md:pt-32 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
+      <div className="pt-14 sm:pt-16 md:pt-20 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<Collection />} />
@@ -72,9 +71,6 @@ const App = () => {
 
       {/* ✅ Floating Cart Access */}
       <ViewCartBar />
-
-      {/* ✅ Global AI Chatbot Assistant */}
-      <Chatbot />
     </>
   );
 };

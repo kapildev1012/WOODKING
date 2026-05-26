@@ -96,7 +96,7 @@ const ViewCartBar = () => {
                     { y: 100, x: "-50%", opacity: 0 } }
                 transition = {
                     { type: "spring", stiffness: 220, damping: 20 } }
-                className = "fixed bottom-4 sm:hidden z-[999] w-[88vw] cursor-pointer flex flex-col justify-center"
+                className = "fixed bottom-4 sm:hidden z-[999] w-[92vw] cursor-pointer flex flex-col justify-center"
                 style = {
                     {
                         left: "50%",
@@ -147,6 +147,7 @@ const ViewCartBar = () => {
                                 boxShadow: "0 2px 8px rgba(212,175,55,0.25)",
                                 border: "none",
                                 cursor: "pointer",
+                                marginRight: "8px",
                             }
                         } >
                         Explore <

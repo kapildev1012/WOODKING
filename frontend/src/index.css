@@ -2,7 +2,7 @@
    Google Fonts
 ========================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 /* ==========================
    Tailwind Directives
@@ -17,19 +17,27 @@
 ========================== */
 
 * {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+@layer base {
+    .font-serif {
+        font-family: 'Playfair Display', Georgia, serif !important;
+    }
+    .font-sans {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif !important;
+    }
+}
 
 /* ==========================
    Prata Font Utility
 ========================== */
 
 .prata-regular {
-    font-family: 'Prata', serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 400;
     font-style: normal;
 }

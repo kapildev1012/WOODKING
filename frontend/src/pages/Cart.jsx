@@ -4,6 +4,7 @@ import { ShopContext } from "../context/ShopContext";
 import { FaTruck, FaUndo, FaTrash } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import Title from "../components/Title";
 
 const Cart = () => {
   const {
@@ -46,33 +47,28 @@ const Cart = () => {
   }, [cartItems, products]);
 
   return (
-    <div className="bg-white min-h-screen px-4 sm:px-6 py-6">
-      <h1 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center text-gray-900">
-        CART
-      </h1>
+    <div className="bg-white min-h-screen px-3 sm:px-6 pt-6 sm:pt-10 pb-32">
+      <div className="text-center text-2xl sm:text-3xl font-serif mb-8">
+        <Title text1={"YOUR"} text2={"CART"} />
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-4">
           {cartData.length === 0 ? (
-            <div className="bg-white rounded-2xl border p-6 shadow-xl text-center flex flex-col items-center animate-fade-in">
+            <div className="bg-white rounded-2xl border border-black/5 p-8 shadow-sm text-center flex flex-col items-center animate-fade-in">
               <div className="text-[3rem] animate-bounce mb-2">🛒</div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-1">
-                Your Cart is Empty!
+              <h2 className="text-xl font-serif font-bold text-gray-800 mb-2">
+                Your Cart is Empty
               </h2>
-              <p className="text-sm text-gray-600 max-w-xs mb-4">
-                Discover trendy products and get exciting discounts.
+              <p className="text-xs text-gray-500 max-w-xs mb-6">
+                Discover our premium architectural materials and luxury finishes.
               </p>
-              <img
-                src={assets.empty_cart}
-                alt="Empty Cart"
-                className="w-44 h-44 object-contain rounded-md border shadow-lg hover:scale-110 transition-transform"
-              />
               <button
                 onClick={() => navigate("/collection")}
-                className="mt-4 bg-gray-900 hover:bg-gray-800 text-white font-semibold px-5 py-2.5 rounded-full text-sm shadow"
+                className="bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black font-semibold px-6 py-2.5 rounded-full text-xs tracking-wider uppercase shadow-[0_2px_10px_rgba(212,175,55,0.3)] hover:shadow-[0_4px_15px_rgba(212,175,55,0.4)] transition-all"
               >
-                Start Shopping
+                Explore Collection
               </button>
             </div>
           ) : (
@@ -83,57 +79,42 @@ const Cart = () => {
               return (
                 <div
                   key={i}
-                  className="bg-white flex flex-col sm:flex-row gap-4 p-4 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition-all"
+                  className="bg-white flex flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-black/5 shadow-sm hover:shadow-md transition-all group"
                 >
-                  <div className="w-full sm:w-28 h-28 overflow-hidden rounded-xl relative">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 overflow-hidden rounded-xl bg-gray-50 flex-shrink-0 relative border border-black/5">
                     <img
                       src={p.image[0]}
                       alt={p.name}
-                      className="w-full h-full object-contain transition-transform hover:scale-105"
+                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"
                     />
                     {p.bestseller && (
-                      <span className="absolute top-1 left-1 bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
-                        🔥 Bestseller
+                      <span className="absolute top-1 left-1 bg-red-500 text-white text-[8px] px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">
+                        Best
                       </span>
                     )}
                   </div>
 
-                  <div className="flex-1 flex flex-col justify-between">
-                    <div className="space-y-1">
-                      <h2 className="font-semibold text-lg text-gray-800">
+                  <div className="flex-1 flex flex-col justify-center">
+                    <div className="flex justify-between items-start mb-1">
+                      <h2 className="font-serif font-bold text-sm sm:text-base text-gray-900 leading-tight">
                         {p.name}
                       </h2>
-                      <p className="text-sm text-gray-700">Size: {item.size}</p>
-                      <p className="text-sm text-gray-700">
-                        {currency} {p.price} × {item.quantity} ={" "}
-                        <span className="font-bold text-black">
-                          {currency} {(p.price * item.quantity).toFixed(2)}
-                        </span>
-                      </p>
-                      <p
-                        className={`text-xs mt-1 font-medium ${
-                          isEligibleForFreeDelivery
-                            ? "text-green-600"
-                            : "text-red-500"
-                        }`}
-                      >
-                        {isEligibleForFreeDelivery
-                          ? "Free Delivery Unlocked"
-                          : `Add ₹${
-                              freeDeliveryThreshold - subtotal
-                            } for Free Delivery`}
+                      <p className="font-semibold text-sm sm:text-base text-black whitespace-nowrap ml-2">
+                        {currency}{(p.price * item.quantity).toFixed(2)}
                       </p>
                     </div>
-
-                    <div className="flex flex-wrap gap-2 mt-3 items-center text-xs">
-                      <label className="flex items-center gap-1">
-                        <span className="font-medium">Qty:</span>
+                    
+                    <p className="text-[11px] text-gray-500 mb-2">Size: <span className="font-medium text-gray-700">{item.size}</span></p>
+                    
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex items-center bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
+                        <span className="text-[10px] text-gray-500 px-2 font-medium">QTY</span>
                         <select
                           value={item.quantity}
                           onChange={(e) =>
                             updateQuantity(item._id, item.size, +e.target.value)
                           }
-                          className="border rounded-lg px-2 py-1 bg-white text-xs"
+                          className="bg-transparent text-xs font-semibold py-1 pr-2 outline-none cursor-pointer"
                         >
                           {[...Array(10).keys()].map((n) => (
                             <option key={n + 1} value={n + 1}>
@@ -141,27 +122,15 @@ const Cart = () => {
                             </option>
                           ))}
                         </select>
-                      </label>
+                      </div>
 
                       <motion.button
                         whileTap={{ scale: 0.9 }}
-                        whileHover={{ scale: 1.05 }}
                         onClick={() => updateQuantity(item._id, item.size, 0)}
-                        className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded-full text-gray-600 hover:bg-red-50 text-xs"
+                        className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
                       >
-                        <FaTrash className="text-xs" />
-                        Delete
+                        <FaTrash className="text-sm" />
                       </motion.button>
-                    </div>
-
-                    <div className="flex justify-between mt-2 text-[10px] text-gray-400">
-                      <span>
-                        <FaTruck className="inline mr-1" /> Delivery in 30–45
-                        mins
-                      </span>
-                      <span>
-                        <FaUndo className="inline mr-1" /> 7-Day Return
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -172,24 +141,24 @@ const Cart = () => {
 
         {/* Order Summary */}
         {cartData.length > 0 && (
-          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-xl sticky top-20 h-fit">
-            <h2 className="text-xl font-bold mb-4 text-center text-gray-800">
+          <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm sticky top-24 h-fit">
+            <h2 className="text-lg font-serif font-bold mb-4 text-gray-900 border-b pb-3">
               Order Summary
             </h2>
             <div className="space-y-3 text-sm text-gray-700">
               <div className="flex justify-between">
                 <span>Items</span>
-                <span>{cartCount}</span>
+                <span className="font-medium text-gray-900">{cartCount}</span>
               </div>
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span>
+                <span className="font-medium text-gray-900">
                   {currency} {subtotal.toFixed(2)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery Fee</span>
-                <span>
+                <span className={isEligibleForFreeDelivery ? "text-green-600 font-medium" : "font-medium text-gray-900"}>
                   {isEligibleForFreeDelivery
                     ? "Free"
                     : `${currency} ${deliveryFee.toFixed(2)}`}
@@ -197,14 +166,14 @@ const Cart = () => {
               </div>
               <div className="flex justify-between">
                 <span>Tax (5%)</span>
-                <span>
+                <span className="font-medium text-gray-900">
                   {currency} {tax.toFixed(2)}
                 </span>
               </div>
 
               {/* Discount applied */}
               {discount > 0 && (
-                <div className="flex justify-between text-sm font-medium text-green-700">
+                <div className="flex justify-between text-sm font-medium text-green-600">
                   <span>Applied Offer</span>
                   <span>
                     − {currency} {discount}
@@ -213,72 +182,49 @@ const Cart = () => {
               )}
 
               {/* Offers Block */}
-              <div className="border p-3 rounded-lg bg-gray-50 text-[13px] space-y-2">
-                <p className="font-medium text-gray-800 mb-1">
-                  Available Offers:
+              <div className="border border-[#D4AF37]/30 p-3 rounded-xl bg-[#D4AF37]/5 text-xs space-y-2 mt-4">
+                <p className="font-bold text-[#D4AF37] mb-1 text-[10px] uppercase tracking-wider">
+                  Available Offers
                 </p>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span>₹100 OFF on orders ₹2000+</span>
-                  <span
-                    className={
-                      subtotal >= 2000 ? "text-green-600" : "text-gray-400"
-                    }
-                  >
-                    {subtotal >= 2000 ? "✅ Applied" : ""}
+                  <span className={subtotal >= 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
+                    {subtotal >= 2000 ? "✓" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span>₹50 OFF on orders ₹1500+</span>
-                  <span
-                    className={
-                      subtotal >= 1500 && subtotal < 2000
-                        ? "text-green-600"
-                        : "text-gray-400"
-                    }
-                  >
-                    {subtotal >= 1500 && subtotal < 2000 ? "✅ Applied" : ""}
+                  <span className={subtotal >= 1500 && subtotal < 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
+                    {subtotal >= 1500 && subtotal < 2000 ? "✓" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span>₹30 OFF on orders ₹1000+</span>
-                  <span
-                    className={
-                      subtotal >= 1000 && subtotal < 1500
-                        ? "text-green-600"
-                        : "text-gray-400"
-                    }
-                  >
-                    {subtotal >= 1000 && subtotal < 1500 ? "✅ Applied" : ""}
+                  <span className={subtotal >= 1000 && subtotal < 1500 ? "text-green-600 font-bold" : "text-gray-400"}>
+                    {subtotal >= 1000 && subtotal < 1500 ? "✓" : ""}
                   </span>
                 </div>
                 {subtotal < 1000 && (
-                  <p className="text-right text-s text-green-600 italic">
-                    Add ₹{1000 - subtotal} more to unlock your first offer
+                  <p className="text-right text-[10px] text-gray-500 italic mt-1">
+                    Add ₹{1000 - subtotal} more to unlock first offer
                   </p>
                 )}
               </div>
 
-              <hr />
-              <div className="flex justify-between font-bold text-base">
-                <span>Total Payable</span>
-                <span>
-                  {currency}{" "}
-                  {(totalAfterDiscount + deliveryFee + tax).toFixed(2)}
-                </span>
+              <div className="border-t border-gray-100 pt-3 mt-4">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-base text-gray-900">Total</span>
+                  <span className="font-bold text-lg text-black">
+                    {currency} {(totalAfterDiscount + deliveryFee + tax).toFixed(2)}
+                  </span>
+                </div>
               </div>
-
-              {/* Note */}
-              {discount > 0 && (
-                <p className="text-green-600 font-semibold text-center mt-2">
-                  ₹{discount} OFF applied on your order!
-                </p>
-              )}
 
               <button
                 onClick={() => navigate("/place-order")}
-                className="w-full bg-gray-900 hover:bg-gray-700 text-white text-sm font-semibold py-3 mt-4 rounded-full shadow-md transition"
+                className="w-full bg-black hover:bg-gray-800 text-white text-xs tracking-widest uppercase font-bold py-3.5 mt-6 rounded-full shadow-md transition-all duration-300"
               >
-                Place Your Order
+                Proceed to Checkout
               </button>
             </div>
           </div>

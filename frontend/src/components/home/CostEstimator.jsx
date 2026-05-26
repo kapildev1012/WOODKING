@@ -65,7 +65,7 @@ export default function CostEstimator() {
   };
 
   return (
-    <section className="bg-black border border-white/5 rounded-3xl text-white py-14 relative overflow-hidden my-2">
+    <section className="bg-black border border-white/5 rounded-3xl text-white py-5 relative overflow-hidden my-1">
       {/* Background overlay / glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03),transparent_70%)]" />
 
@@ -193,7 +193,7 @@ export default function CostEstimator() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="border border-white/10 rounded-2xl p-8 bg-white/[0.02] backdrop-blur-md">
+            <div className="border border-white/10 rounded-2xl p-8 bg-white/[0.05] backdrop-blur-xl shadow-[0_8px_32px_0_rgba(255,255,255,0.04)]">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-12 h-12 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center">
                   <Calculator className="w-6 h-6 text-[#D4AF37]" />

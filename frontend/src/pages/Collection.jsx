@@ -76,7 +76,7 @@ useEffect(() => {
 ]);
 
 return (
-  <div className="flex flex-col sm:flex-row gap-4 pt-1 sm:pt-4 bg-gray-00 min-h-screen px-4 relative">
+  <div className="flex flex-col sm:flex-row gap-4 pt-4 sm:pt-6 bg-white min-h-screen px-3 sm:px-4 relative pb-24">
     {showFilter && (
       <div
         className="fixed inset-0 top-16 bg-black bg-opacity-40 z-40 sm:hidden"
@@ -85,39 +85,39 @@ return (
     )}
 
     {/* Mobile Filter Controls */}
-    <div className="block sm:hidden -mt-2 mb-4 z-20">
-      <div className="flex gap-3 justify-between flex-wrap">
+    <div className="block sm:hidden mt-6 sm:mt-0 mb-4 z-20">
+      <div className="flex gap-2 justify-between flex-wrap">
         {/* Apply Filters */}
-        <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-2 shadow-sm flex-1 min-w-[48%]">
-          <div className="flex items-center gap-2">
-            <FaSlidersH className="text-[#D4AF37] text-lg" />
+        <div className="flex items-center justify-between bg-white border border-black/10 rounded-xl p-1.5 px-2 shadow-sm flex-1 min-w-[46%]">
+          <div className="flex items-center gap-1.5">
+            <FaSlidersH className="text-[#D4AF37] text-sm" />
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-gray-900">
-                Apply Filters
+              <p className="text-xs font-semibold text-gray-900">
+                Filters
               </p>
             </div>
           </div>
           <button
             onClick={() => setShowFilter(true)}
-            className="ml-2 px-4 py-1 bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black rounded-full font-bold text-xs shadow-[0_2px_10px_rgba(212,175,55,0.3)] hover:shadow-[0_4px_15px_rgba(212,175,55,0.4)] transition-all"
+            className="ml-1.5 px-2.5 py-1 bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black rounded-full font-bold text-[10px] shadow-[0_1px_5px_rgba(212,175,55,0.2)] hover:shadow-[0_2px_8px_rgba(212,175,55,0.3)] transition-all"
           >
             Open
           </button>
         </div>
 
         {/* Reset Filters */}
-        <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-2 shadow-sm flex-1 min-w-[48%]">
-          <div className="flex items-center gap-2">
-            <FiRotateCcw className="text-gray-400 text-lg" />
+        <div className="flex items-center justify-between bg-white border border-black/10 rounded-xl p-1.5 px-2 shadow-sm flex-1 min-w-[46%]">
+          <div className="flex items-center gap-1.5">
+            <FiRotateCcw className="text-gray-400 text-sm" />
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-gray-600">
-                Reset Filters
+              <p className="text-xs font-semibold text-gray-600">
+                Reset
               </p>
             </div>
           </div>
           <button
             onClick={clearFilters}
-            className="ml-2 px-4 py-1 bg-gray-100 text-gray-700 rounded-full font-medium text-xs shadow-sm hover:bg-gray-200 transition-all"
+            className="ml-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full font-medium text-[10px] shadow-sm hover:bg-gray-200 transition-all"
           >
             Reset
           </button>
@@ -129,7 +129,7 @@ return (
       className={`bg-white shadow-lg rounded-none sm:rounded-xl p-4 transition-all duration-300 z-[999]
     ${
       showFilter
-        ? "fixed inset-0 top-0 left-0 w-full h-full overflow-y-auto sm:static sm:w-64"
+        ? "fixed inset-0 top-0 left-0 w-full h-full overflow-y-auto sm:static sm:w-64 pb-32 pt-6 px-6"
         : "hidden sm:block sm:w-64"
     }
   `}
@@ -163,12 +163,12 @@ return (
 
     <main className="flex-1">
       <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
-        <p className="text-sm text-gray-600">
+        <p className="text-xs text-gray-500">
           Showing <strong>{filterProducts.length}</strong> products
         </p>
         <select
           onChange={(e) => setSortType(e.target.value)}
-          className="border border-gray-400 px-3 py-2 rounded-md text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-purple-500"
+          className="border border-black/10 px-2.5 py-1.5 rounded-lg text-xs shadow-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] bg-white cursor-pointer"
         >
           <option value="relavent">Sort by: Relevant</option>
           <option value="low-high">Price: Low to High</option>

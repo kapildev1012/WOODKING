@@ -9,7 +9,7 @@ import QuerySection from "../components/home/QuerySection";
 
 const Home = () => {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 bg-white">
       {/* 1. Dark Parallax Hero Section (Slideshow Images Restored) */}
       <HeroSection />
 

@@ -64,7 +64,7 @@ export default function Navbar() {
             ══════════════════════════════════════════ */}
             <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden sm:block">
                 <nav style={{
-                    display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 8px',
+                    display: 'flex', alignItems: 'center', gap: '4px', padding: '4px 6px',
                     borderRadius: '100px',
                     border: scrolled ? '1px solid rgba(139,92,246,0.12)' : '1px solid transparent',
                     background: scrolled ? 'rgba(255,250,240,0.95)' : 'transparent',
@@ -74,12 +74,18 @@ export default function Navbar() {
                         : 'none',
                     transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)',
                 }}>
-                    <Link to="/" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} style={{ padding: '0 12px' }}>
-                        <img 
-                            src={assets.logo1} 
-                            alt="WoodKing Logo" 
-                            style={{ height: '24px', filter: 'brightness(0)', transition: 'filter 0.4s' }} 
-                        />
+                    <Link to="/" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', padding: '0 12px' }}>
+                        <span style={{ 
+                            fontSize: '18px', 
+                            fontWeight: '900', 
+                            letterSpacing: '0.15em', 
+                            textTransform: 'uppercase', 
+                            fontFamily: 'var(--font-cormorant)', 
+                            color: '#000000',
+                            userSelect: 'none'
+                        }}>
+                            WoodKing
+                        </span>
                     </Link>
                     
                     <div style={{ width:'1px', height:'20px', background: 'rgba(0,0,0,0.12)', margin:'0 4px', flexShrink:0 }} />
@@ -87,7 +93,7 @@ export default function Navbar() {
                     {NAV_LINKS.map(link => (
                         <NavLink key={link.path} to={link.path} onClick={e => handleNavClick(e, link.path)}
                             style={({ isActive }) => ({ 
-                                padding: '8px 20px', borderRadius: '100px', fontSize: '14px', fontWeight: '500', 
+                                padding: '6px 16px', borderRadius: '100px', fontSize: '13px', fontWeight: '500', 
                                 color: isActive ? '#000' : 'rgba(0,0,0,0.6)', 
                                 textDecoration: 'none', transition: 'all 0.2s ease', whiteSpace: 'nowrap', letterSpacing: '0.01em', 
                                 background: isActive ? 'rgba(0,0,0,0.05)' : 'transparent' 
@@ -109,14 +115,14 @@ export default function Navbar() {
                     <div style={{ width:'1px', height:'20px', background: 'rgba(0,0,0,0.12)', margin:'0 4px', flexShrink:0 }} />
                     
                     <button onClick={() => { setShowSearch(true); navigate("/collection"); }}
-                        style={{ padding: '8px 12px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                        style={{ padding: '6px 10px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease', background: 'transparent', border: 'none', cursor: 'pointer' }}
                         onMouseEnter={e => { e.currentTarget.style.color = '#000'; e.currentTarget.style.background = 'rgba(0,0,0,0.05)'; }}
                         onMouseLeave={e => { e.currentTarget.style.color = 'rgba(0,0,0,0.6)'; e.currentTarget.style.background='transparent'; }}>
                         <Search size={18} />
                     </button>
 
                     <Link to="/cart"
-                        style={{ position: 'relative', padding: '8px 12px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease' }}
+                        style={{ position: 'relative', padding: '6px 10px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease' }}
                         onMouseEnter={e => { e.currentTarget.style.color = '#000'; e.currentTarget.style.background = 'rgba(0,0,0,0.05)'; }}
                         onMouseLeave={e => { e.currentTarget.style.color = 'rgba(0,0,0,0.6)'; e.currentTarget.style.background='transparent'; }}>
                         <ShoppingCart size={18} />
@@ -129,7 +135,7 @@ export default function Navbar() {
 
                     <div style={{ position: 'relative' }} ref={dropdownRef}>
                         <button onClick={() => token ? setDropdownOpen(!dropdownOpen) : navigate("/login")}
-                            style={{ padding: '8px 12px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                            style={{ padding: '6px 10px', borderRadius: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(0,0,0,0.6)', textDecoration: 'none', transition: 'all 0.2s ease', background: 'transparent', border: 'none', cursor: 'pointer' }}
                             onMouseEnter={e => { e.currentTarget.style.color = '#000'; e.currentTarget.style.background = 'rgba(0,0,0,0.05)'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = 'rgba(0,0,0,0.6)'; e.currentTarget.style.background='transparent'; }}>
                             <User size={18} />
@@ -155,9 +161,9 @@ export default function Navbar() {
             {/* ══════════════════════════════════════════
                 MOBILE TOP PILL
             ══════════════════════════════════════════ */}
-            <header className={`fixed top-4 left-1/2 -translate-x-1/2 z-[998] w-[88vw] sm:hidden transition-all duration-500 ${mobileOpen ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'}`}>
+            <header className={`fixed top-3 left-1/2 -translate-x-1/2 z-[998] w-[92vw] sm:hidden transition-all duration-500 ${mobileOpen ? 'opacity-0 -translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'}`}>
                 <div className="flex items-center justify-between w-full" style={{
-                    padding: '8px 10px 8px 22px', borderRadius: '100px',
+                    padding: '14px 10px 14px 22px', borderRadius: '100px',
                     border: scrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(255,255,255,0)',
                     background: scrolled ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0)',
                     backdropFilter: scrolled ? 'blur(20px) saturate(180%)' : 'blur(0px) saturate(100%)', WebkitBackdropFilter: scrolled ? 'blur(20px) saturate(180%)' : 'blur(0px) saturate(100%)',

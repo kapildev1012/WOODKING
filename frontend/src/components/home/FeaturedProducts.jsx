@@ -10,13 +10,13 @@ export default function FeaturedProducts() {
   const featuredProducts = products?.slice(0, 4) || [];
 
   return (
-    <section className="bg-white py-14 border-y border-black/5 rounded-3xl my-2">
+    <section className="bg-white py-5 border-y border-black/5 rounded-3xl my-1">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-12">
-          <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-4 block">
+        <div className="text-center mb-6 sm:mb-8">
+          <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-2 block">
             Featured Collection
           </span>
-          <h2 className="text-4xl md:text-5xl font-serif text-black mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-black mb-3">
             Trending Products
           </h2>
         </div>
@@ -37,7 +37,7 @@ export default function FeaturedProducts() {
         </div>
 
         {/* View More Button */}
-        <div className="mt-12 text-center">
+        <div className="mt-6 sm:mt-8 text-center">
           <Link
             to="/collection"
             className="inline-flex items-center justify-center px-8 py-3 border border-black text-black uppercase tracking-widest text-xs font-bold hover:bg-black hover:text-white transition-colors duration-300"

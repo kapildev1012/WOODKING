@@ -80,6 +80,7 @@ import hero_img from './hero_img.png'
 import hero_img2 from './hero_img2.png'
 import hero_img3 from './hero_img3.png'
 import logo from './logo.png'
+import logo1 from './logo1.png'
 import menu_icon from './menu_icon.png'
 import profile_icon from './profile_icon.png'
 import quality_icon from './quality_icon.png'
@@ -92,6 +93,7 @@ import support_img from './support_img.png'
 
 export const assets = {
     logo,
+    logo1,
     hero_img,
     hero_img2,
     hero_img3,

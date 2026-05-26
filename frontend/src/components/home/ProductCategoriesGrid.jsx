@@ -73,18 +73,18 @@ export default function ProductCategoriesGrid() {
   const navigate = useNavigate();
 
   return (
-    <section className="bg-white py-14 border-y border-black/5 rounded-3xl my-2">
+    <section className="bg-white py-5 border-y border-black/5 rounded-3xl my-1">
       <div className="container mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="max-w-2xl"
           >
-            <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-4 block">What We Offer</span>
-            <h2 className="text-4xl md:text-5xl font-serif text-black mb-4">Everything Your Home Requires.</h2>
+            <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-2 block">What We Offer</span>
+            <h2 className="text-4xl md:text-5xl font-serif text-black mb-3">Everything Your Home Requires.</h2>
             <p className="text-black/60 font-sans text-sm md:text-base leading-relaxed">From raw foundation materials to premium luxury finishes, we provide a complete, vertically integrated ecosystem for building and designing your dream space.</p>
           </motion.div>
           <motion.button 
@@ -100,7 +100,7 @@ export default function ProductCategoriesGrid() {
       </div>
 
       {/* Infinite Looping Carousel (Full Bleed) */}
-      <div className="overflow-hidden relative w-full pt-4 pb-8">
+      <div className="overflow-hidden relative w-full pt-2 pb-4">
           <motion.div
             className="flex gap-5 w-max"
             animate={{ x: ["0%", "-50%"] }}

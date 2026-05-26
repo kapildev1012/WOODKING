@@ -9,7 +9,7 @@ const marqueeItems = [
 
 export default function InfiniteMarquee() {
   return (
-    <div className="bg-[#0f0e0c] border-y border-[#D4AF37]/20 overflow-hidden py-5 flex relative group my-2 rounded-xl">
+    <div className="bg-[#0f0e0c] border-y border-[#D4AF37]/20 overflow-hidden py-5 flex relative group -mt-4 mb-2 rounded-xl">
       <motion.div
         animate={{ x: [0, "-50%"] }}
         transition={{ 

@@ -39,12 +39,12 @@ export default function QuerySection() {
   };
 
   return (
-    <section className="bg-black border border-white/5 rounded-3xl text-white py-14 relative overflow-hidden my-2" id="query-form">
+    <section className="bg-white border border-gray-100 rounded-3xl text-gray-900 py-10 relative overflow-hidden my-4" id="query-form">
       {/* Background radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(212,175,55,0.04),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(212,175,55,0.08),transparent_60%)] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           
           {/* Left Column — Info + FAQs */}
           <motion.div
@@ -54,23 +54,23 @@ export default function QuerySection() {
             transition={{ duration: 0.8 }}
             className="text-left"
           >
-            <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-4 block">
+            <span className="uppercase tracking-[0.3em] text-xs font-bold text-[#D4AF37] mb-2 block">
               Inquiry Desk
             </span>
-            <h2 className="text-4xl md:text-5xl font-serif text-white mb-6">
+            <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-3">
               Have Questions? Talk to Our Engineers.
             </h2>
-            <p className="text-white/60 font-sans leading-relaxed mb-12 max-w-lg text-sm md:text-base">
+            <p className="text-gray-600 font-sans leading-relaxed mb-6 max-w-lg text-sm md:text-base">
               Whether you are ready to construct your cottage, looking for premium modular kitchen layouts, or need expert engineering counsel on Himachali terrain builds — we are here.
             </p>
 
             {/* Quick FAQs inside Query section */}
             <div className="space-y-4">
-              <h4 className="font-serif text-lg text-[#D4AF37] mb-4 uppercase tracking-wider pl-1">Frequently Asked</h4>
+              <h4 className="font-serif text-lg text-[#D4AF37] mb-2 uppercase tracking-wider pl-1">Frequently Asked</h4>
               {faqs.map((faq, idx) => (
                 <div 
-                  key={idx}
-                  className="border-b border-white/10 pb-3 cursor-pointer"
+                   key={idx}
+                  className="border-b border-gray-200 pb-3 cursor-pointer hover:bg-gray-50/80 rounded-xl px-2 -mx-2 transition-all duration-300"
                   onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
                 >
                   <div className="flex items-center justify-between gap-4 py-2">
@@ -83,7 +83,7 @@ export default function QuerySection() {
                     <motion.p 
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
-                      className="text-xs text-white/55 leading-relaxed pl-6 mt-1"
+                      className="text-xs text-gray-500 leading-relaxed pl-6 mt-1"
                     >
                       {faq.a}
                     </motion.p>
@@ -100,24 +100,24 @@ export default function QuerySection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-8 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-8">
+            <div className="border border-white/40 rounded-2xl p-5 sm:p-8 bg-white/60 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.1)] transition-all duration-500 hover:-translate-y-1 relative z-10">
+              <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/35 flex items-center justify-center">
                   <Send className="w-5 h-5 text-[#D4AF37]" />
                 </div>
                 <div className="text-left">
-                  <h3 className="font-serif text-xl text-white">
+                  <h3 className="font-serif text-lg sm:text-xl text-gray-900">
                     Submit Query
                   </h3>
-                  <p className="text-xs text-white/45">
+                  <p className="text-[10px] sm:text-xs text-gray-500 leading-tight mt-0.5">
                     We will route you directly to our WhatsApp Desk
                   </p>
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5 text-left">
+              <form onSubmit={handleSubmit} className="space-y-3 text-left">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-white/60 mb-2 font-bold">
+                  <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-1.5 font-bold">
                     Full Name
                   </label>
                   <input
@@ -127,12 +127,12 @@ export default function QuerySection() {
                     onChange={handleChange}
                     placeholder="Enter your name"
                     required
-                    className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-colors"
+                    className="w-full bg-gray-50/80 border border-gray-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#D4AF37]/50 focus:bg-white hover:border-gray-300 hover:shadow-sm focus:shadow-md transition-all duration-300"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-white/60 mb-2 font-bold">
+                  <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-bold">
                     Phone Number
                   </label>
                   <input
@@ -142,12 +142,12 @@ export default function QuerySection() {
                     onChange={handleChange}
                     placeholder="+91 98XXX XXXXX"
                     required
-                    className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-colors"
+                    className="w-full bg-gray-50/80 border border-gray-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#D4AF37]/50 focus:bg-white hover:border-gray-300 hover:shadow-sm focus:shadow-md transition-all duration-300"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-white/60 mb-2 font-bold">
+                  <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-bold">
                     Service Needed
                   </label>
                   <div className="relative">
@@ -156,7 +156,7 @@ export default function QuerySection() {
                       value={form.service}
                       onChange={handleChange}
                       required
-                      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]/50 transition-colors appearance-none cursor-pointer"
+                      className="w-full bg-gray-50/80 border border-gray-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#D4AF37]/50 focus:bg-white hover:border-gray-300 hover:shadow-sm focus:shadow-md transition-all duration-300 appearance-none cursor-pointer"
                     >
                       <option value="" disabled>
                         Select a service
@@ -171,7 +171,7 @@ export default function QuerySection() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-white/60 mb-2 font-bold">
+                  <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-bold">
                     Inquiry Details
                   </label>
                   <textarea
@@ -180,20 +180,20 @@ export default function QuerySection() {
                     onChange={handleChange}
                     placeholder="Describe your site constraints, plot details, or modular specifications..."
                     rows={4}
-                    className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-colors resize-none"
+                    className="w-full bg-gray-50/80 border border-gray-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#D4AF37]/50 focus:bg-white hover:border-gray-300 hover:shadow-sm focus:shadow-md transition-all duration-300 resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#D4AF37] text-black py-4 uppercase text-xs font-bold tracking-wider hover:bg-[#E5C158] transition-colors hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] active:scale-[0.98] flex items-center justify-center gap-2 rounded-full border-none cursor-pointer"
+                  className="w-full bg-[#D4AF37] text-black py-3.5 sm:py-4 uppercase text-[10px] sm:text-xs font-bold tracking-wider hover:bg-[#E5C158] hover:shadow-[0_8px_20px_rgba(212,175,55,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 rounded-full border-none cursor-pointer mt-3"
                 >
                   <MessageCircle size={16} /> Submit Inquiry via WhatsApp
                 </button>
               </form>
 
-              <div className="mt-5 flex items-center gap-2 justify-center text-[10px] text-white/40">
-                <ShieldCheck size={12} className="text-green-400" />
+              <div className="mt-5 flex items-center gap-2 justify-center text-[10px] text-gray-500">
+                <ShieldCheck size={12} className="text-green-600" />
                 <span>Encrypted Direct routing. Response in 2 hours.</span>
               </div>
             </div>
