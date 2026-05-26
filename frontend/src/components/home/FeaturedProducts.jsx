@@ -6,8 +6,10 @@ import ProductItem from "../ProductItem";
 export default function FeaturedProducts() {
   const { products } = useContext(ShopContext);
 
-  // Take first 4 products for display
-  const featuredProducts = products?.slice(0, 4) || [];
+  // Top 3 highest-rated products
+  const featuredProducts = [...(products || [])]
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    .slice(0, 3);
 
   return (
     <section className="bg-white py-5 border-y border-black/5 rounded-3xl my-1">
@@ -21,8 +23,8 @@ export default function FeaturedProducts() {
           </h2>
         </div>
 
-        {/* 4-Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        {/* 3-Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {featuredProducts.map((item) => (
             <ProductItem
               key={item._id}

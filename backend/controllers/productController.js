@@ -10,6 +10,29 @@ const uploadImage = async(file) => {
     return result.secure_url;
 };
 
+// ✅ Helper: Map Product for Frontend Compatibility
+const mapProduct = (product) => {
+    if (!product) return null;
+    const productObj = product.toObject();
+
+    // Map image array
+    productObj.image = [
+        product.image1,
+        product.image2,
+        product.image3,
+        product.image4,
+    ].filter(Boolean);
+
+    // Map sizes array to array of strings for frontend compatibility
+    if (Array.isArray(product.sizes)) {
+        productObj.sizes = product.sizes.map((s) =>
+            s && typeof s === "object" && s.size ? s.size : s
+        );
+    }
+
+    return productObj;
+};
+
 const addProduct = async(req, res) => {
     try {
         const {
@@ -65,8 +88,20 @@ const addProduct = async(req, res) => {
             });
         }
 
+        const image1 = req.files && req.files.image1 ? req.files.image1[0] : null;
+        const image2 = req.files && req.files.image2 ? req.files.image2[0] : null;
+        const image3 = req.files && req.files.image3 ? req.files.image3[0] : null;
+        const image4 = req.files && req.files.image4 ? req.files.image4[0] : null;
+
+        if (!image1) {
+            return res.status(400).json({
+                success: false,
+                message: "Image1 is required.",
+            });
+        }
+
         // ✅ Upload images to Cloudinary
-        const uploadImage = async(img) => {
+        const uploadImageToCloud = async(img) => {
             if (!img || !img.path) return null;
             const uploaded = await cloudinary.uploader.upload(img.path, {
                 resource_type: "image",
@@ -75,17 +110,10 @@ const addProduct = async(req, res) => {
             return uploaded.secure_url;
         };
 
-        const image1 = req.files ? req.files.image1 : null;
-        const image2 = req.files ? req.files.image2 : null;
-        const image3 = req.files ? req.files.image3 : null;
-        const image4 = req.files ? req.files.image4 : null;
-
-        if (!image1) {
-            return res.status(400).json({
-                success: false,
-                message: "Image1 is required.",
-            });
-        }
+        const image1Url = await uploadImageToCloud(image1);
+        const image2Url = await uploadImageToCloud(image2);
+        const image3Url = await uploadImageToCloud(image3);
+        const image4Url = await uploadImageToCloud(image4);
 
         // ✅ Determine base price
         let basePrice = null;
@@ -107,10 +135,10 @@ const addProduct = async(req, res) => {
             bestseller: bestseller === "true" || bestseller === true,
             inStock: inStock === "true" || inStock === true,
             sizes: parsedSizes,
-            image1,
-            image2,
-            image3,
-            image4,
+            image1: image1Url,
+            image2: image2Url || undefined,
+            image3: image3Url || undefined,
+            image4: image4Url || undefined,
             date: new Date(),
         });
 
@@ -119,7 +147,7 @@ const addProduct = async(req, res) => {
         res.status(201).json({
             success: true,
             message: "Product added successfully.",
-            product: newProduct,
+            product: mapProduct(newProduct),
         });
     } catch (error) {
         console.error("❌ Add Product Error:", error);
@@ -135,7 +163,8 @@ const addProduct = async(req, res) => {
 const listProducts = async(req, res) => {
     try {
         const products = await productModel.find({});
-        res.status(200).json({ success: true, products });
+        const mappedProducts = products.map(mapProduct);
+        res.status(200).json({ success: true, products: mappedProducts });
     } catch (error) {
         console.error("List Products Error:", error);
         res.status(500).json({ success: false, message: error.message });
@@ -171,11 +200,26 @@ const singleProduct = async(req, res) => {
             return res.status(404).json({ success: false, message: "Product not found." });
         }
 
-        res.status(200).json({ success: true, product });
+        res.status(200).json({ success: true, product: mapProduct(product) });
     } catch (error) {
         console.error("Single Product Error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
-export { addProduct, listProducts, removeProduct, singleProduct };
+// ✅ Update Stock
+const updateStock = async(req, res) => {
+    try {
+        const { id, inStock } = req.body;
+        if (!id) {
+            return res.status(400).json({ success: false, message: "Product ID is required." });
+        }
+        await productModel.findByIdAndUpdate(id, { inStock });
+        res.status(200).json({ success: true, message: "Stock status updated successfully." });
+    } catch (error) {
+        console.error("Update Stock Error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+export { addProduct, listProducts, removeProduct, singleProduct, updateStock };

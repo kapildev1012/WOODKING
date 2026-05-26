@@ -47,7 +47,7 @@ const Cart = () => {
   }, [cartItems, products]);
 
   return (
-    <div className="bg-white min-h-screen px-3 sm:px-6 pt-6 sm:pt-10 pb-32">
+    <div className="p-4 sm:p-6 md:p-8 lg:p-10 bg-white min-h-screen max-w-screen-xl mx-auto pb-32 text-gray-800">
       <div className="text-center text-2xl sm:text-3xl font-serif mb-8">
         <Title text1={"YOUR"} text2={"CART"} />
       </div>
@@ -99,12 +99,12 @@ const Cart = () => {
                       <h2 className="font-serif font-bold text-sm sm:text-base text-gray-900 leading-tight">
                         {p.name}
                       </h2>
-                      <p className="font-semibold text-sm sm:text-base text-black whitespace-nowrap ml-2">
+                      <p className="font-bold text-sm sm:text-base text-black whitespace-nowrap ml-2 font-number">
                         {currency}{(p.price * item.quantity).toFixed(2)}
                       </p>
                     </div>
                     
-                    <p className="text-[11px] text-gray-500 mb-2">Size: <span className="font-medium text-gray-700">{item.size}</span></p>
+                    <p className="text-[11px] text-gray-500 mb-2">Size: <span className="font-bold text-gray-700 font-number">{item.size}</span></p>
                     
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="flex items-center bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
@@ -114,10 +114,10 @@ const Cart = () => {
                           onChange={(e) =>
                             updateQuantity(item._id, item.size, +e.target.value)
                           }
-                          className="bg-transparent text-xs font-semibold py-1 pr-2 outline-none cursor-pointer"
+                          className="bg-transparent text-xs font-semibold py-1 pr-2 outline-none cursor-pointer font-number"
                         >
                           {[...Array(10).keys()].map((n) => (
-                            <option key={n + 1} value={n + 1}>
+                            <option key={n + 1} value={n + 1} className="font-number">
                               {n + 1}
                             </option>
                           ))}
@@ -148,17 +148,17 @@ const Cart = () => {
             <div className="space-y-3 text-sm text-gray-700">
               <div className="flex justify-between">
                 <span>Items</span>
-                <span className="font-medium text-gray-900">{cartCount}</span>
+                <span className="font-semibold text-gray-900 font-number">{cartCount}</span>
               </div>
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-medium text-gray-900">
+                <span className="font-semibold text-gray-900 font-number">
                   {currency} {subtotal.toFixed(2)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery Fee</span>
-                <span className={isEligibleForFreeDelivery ? "text-green-600 font-medium" : "font-medium text-gray-900"}>
+                <span className={isEligibleForFreeDelivery ? "text-green-600 font-semibold" : "font-semibold text-gray-900 font-number"}>
                   {isEligibleForFreeDelivery
                     ? "Free"
                     : `${currency} ${deliveryFee.toFixed(2)}`}
@@ -166,17 +166,17 @@ const Cart = () => {
               </div>
               <div className="flex justify-between">
                 <span>Tax (5%)</span>
-                <span className="font-medium text-gray-900">
+                <span className="font-semibold text-gray-900 font-number">
                   {currency} {tax.toFixed(2)}
                 </span>
               </div>
 
               {/* Discount applied */}
               {discount > 0 && (
-                <div className="flex justify-between text-sm font-medium text-green-600">
+                <div className="flex justify-between text-sm font-semibold text-green-600">
                   <span>Applied Offer</span>
-                  <span>
-                    − {currency} {discount}
+                  <span className="font-number">
+                    − {currency} {discount.toFixed(2)}
                   </span>
                 </div>
               )}
@@ -186,26 +186,26 @@ const Cart = () => {
                 <p className="font-bold text-[#D4AF37] mb-1 text-[10px] uppercase tracking-wider">
                   Available Offers
                 </p>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center font-number">
                   <span>₹100 OFF on orders ₹2000+</span>
                   <span className={subtotal >= 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
                     {subtotal >= 2000 ? "✓" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center font-number">
                   <span>₹50 OFF on orders ₹1500+</span>
                   <span className={subtotal >= 1500 && subtotal < 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
                     {subtotal >= 1500 && subtotal < 2000 ? "✓" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center font-number">
                   <span>₹30 OFF on orders ₹1000+</span>
                   <span className={subtotal >= 1000 && subtotal < 1500 ? "text-green-600 font-bold" : "text-gray-400"}>
                     {subtotal >= 1000 && subtotal < 1500 ? "✓" : ""}
                   </span>
                 </div>
                 {subtotal < 1000 && (
-                  <p className="text-right text-[10px] text-gray-500 italic mt-1">
+                  <p className="text-right text-[10px] text-gray-500 italic mt-1 font-number">
                     Add ₹{1000 - subtotal} more to unlock first offer
                   </p>
                 )}
@@ -214,7 +214,7 @@ const Cart = () => {
               <div className="border-t border-gray-100 pt-3 mt-4">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-base text-gray-900">Total</span>
-                  <span className="font-bold text-lg text-black">
+                  <span className="font-black text-xl text-black font-number">
                     {currency} {(totalAfterDiscount + deliveryFee + tax).toFixed(2)}
                   </span>
                 </div>
@@ -222,7 +222,7 @@ const Cart = () => {
 
               <button
                 onClick={() => navigate("/place-order")}
-                className="w-full bg-black hover:bg-gray-800 text-white text-xs tracking-widest uppercase font-bold py-3.5 mt-6 rounded-full shadow-md transition-all duration-300"
+                className="w-full bg-black hover:bg-gray-800 text-white text-xs tracking-widest uppercase font-bold py-3.5 mt-6 rounded-full shadow-md transition-all duration-300 cursor-pointer"
               >
                 Proceed to Checkout
               </button>

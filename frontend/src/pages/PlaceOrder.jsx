@@ -151,10 +151,10 @@ const PlaceOrder = () => {
   return (
     <form
       onSubmit={onSubmitHandler}
-      className="flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t"
+      className="flex flex-col md:flex-row justify-between gap-8 pt-5 sm:pt-14 min-h-[80vh] max-w-screen-xl mx-auto px-4 sm:px-6 md:px-8 lg:p-10 text-gray-800"
     >
-      {/* ------------- Left Side ---------------- */}
-      <div className="flex flex-col gap-4 w-full sm:max-w-[480px]">
+      {/* ------------- Left Side: Shipping Info ---------------- */}
+      <div className="flex flex-col gap-4 w-full md:max-w-[480px]">
         <div className="text-xl sm:text-2xl my-3">
           <Title text1={"DELIVERY"} text2={"INFORMATION"} />
         </div>
@@ -164,7 +164,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="firstName"
             value={formData.firstName}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="text"
             placeholder="First name"
           />
@@ -173,7 +173,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="lastName"
             value={formData.lastName}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="text"
             placeholder="Last name"
           />
@@ -183,7 +183,7 @@ const PlaceOrder = () => {
           onChange={onChangeHandler}
           name="email"
           value={formData.email}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+          className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
           type="email"
           placeholder="Email address"
         />
@@ -192,7 +192,7 @@ const PlaceOrder = () => {
           onChange={onChangeHandler}
           name="street"
           value={formData.street}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+          className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
           type="text"
           placeholder="Street"
         />
@@ -202,7 +202,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="city"
             value={formData.city}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="text"
             placeholder="City"
           />
@@ -210,7 +210,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="state"
             value={formData.state}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="text"
             placeholder="State"
           />
@@ -221,7 +221,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="zipcode"
             value={formData.zipcode}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-number placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="number"
             placeholder="Zipcode"
           />
@@ -230,7 +230,7 @@ const PlaceOrder = () => {
             onChange={onChangeHandler}
             name="country"
             value={formData.country}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-sans placeholder-gray-400 bg-gray-50/50 focus:bg-white"
             type="text"
             placeholder="Country"
           />
@@ -240,64 +240,92 @@ const PlaceOrder = () => {
           onChange={onChangeHandler}
           name="phone"
           value={formData.phone}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+          className="border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none rounded-xl py-2.5 px-4 w-full transition-all text-sm font-number placeholder-gray-400 bg-gray-50/50 focus:bg-white"
           type="number"
           placeholder="Phone"
         />
       </div>
 
-      {/* ------------- Right Side ------------------ */}
-      <div className="mt-8">
-        <div className="mt-8 min-w-80">
+      {/* ------------- Right Side: Checkout and Payment ------------------ */}
+      <div className="flex-1 lg:max-w-[500px] mt-8 md:mt-0 space-y-8">
+        <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm">
           <CartTotal />
         </div>
 
-        <div className="mt-12">
-          <Title text1={"PAYMENT"} text2={"METHOD"} />
-          <div className="flex gap-3 flex-col lg:flex-row">
+        <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-6">
+          <div className="border-b pb-3">
+            <Title text1={"PAYMENT"} text2={"METHOD"} />
+          </div>
+          <div className="flex flex-col gap-3">
             <div
               onClick={() => setMethod("stripe")}
-              className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
+              className={`flex items-center gap-4 border rounded-xl p-3.5 px-4 cursor-pointer transition-all duration-300 ${
+                method === "stripe"
+                  ? "border-[#D4AF37] bg-amber-50/30 shadow-sm"
+                  : "border-gray-200 hover:border-gray-300 bg-white"
+              }`}
             >
-              <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${
-                  method === "stripe" ? "bg-green-400" : ""
+              <span
+                className={`min-w-4 h-4 border rounded-full flex items-center justify-center transition-all ${
+                  method === "stripe" ? "border-[#D4AF37]" : "border-gray-300"
                 }`}
-              ></p>
-              <img className="h-5 mx-4" src={assets.stripe_logo} alt="" />
+              >
+                {method === "stripe" && <span className="w-2.5 h-2.5 bg-[#D4AF37] rounded-full animate-fadeIn" />}
+              </span>
+              <div className="h-6 flex items-center pl-2">
+                <img className="h-4 object-contain" src={assets.stripe_logo} alt="Stripe" />
+              </div>
             </div>
+
             <div
               onClick={() => setMethod("razorpay")}
-              className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
+              className={`flex items-center gap-4 border rounded-xl p-3.5 px-4 cursor-pointer transition-all duration-300 ${
+                method === "razorpay"
+                  ? "border-[#D4AF37] bg-amber-50/30 shadow-sm"
+                  : "border-gray-200 hover:border-gray-300 bg-white"
+              }`}
             >
-              <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${
-                  method === "razorpay" ? "bg-green-400" : ""
+              <span
+                className={`min-w-4 h-4 border rounded-full flex items-center justify-center transition-all ${
+                  method === "razorpay" ? "border-[#D4AF37]" : "border-gray-300"
                 }`}
-              ></p>
-              <img className="h-5 mx-4" src={assets.razorpay_logo} alt="" />
+              >
+                {method === "razorpay" && <span className="w-2.5 h-2.5 bg-[#D4AF37] rounded-full animate-fadeIn" />}
+              </span>
+              <div className="h-6 flex items-center pl-2">
+                <img className="h-4 object-contain" src={assets.razorpay_logo} alt="Razorpay" />
+              </div>
             </div>
+
             <div
               onClick={() => setMethod("cod")}
-              className="flex items-center gap-3 border p-2 px-3 cursor-pointer"
+              className={`flex items-center gap-4 border rounded-xl p-3.5 px-4 cursor-pointer transition-all duration-300 ${
+                method === "cod"
+                  ? "border-[#D4AF37] bg-amber-50/30 shadow-sm"
+                  : "border-gray-200 hover:border-gray-300 bg-white"
+              }`}
             >
-              <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${
-                  method === "cod" ? "bg-green-400" : ""
+              <span
+                className={`min-w-4 h-4 border rounded-full flex items-center justify-center transition-all ${
+                  method === "cod" ? "border-[#D4AF37]" : "border-gray-300"
                 }`}
-              ></p>
-              <p className="text-gray-500 text-sm font-medium mx-4">
-                CASH ON DELIVERY
-              </p>
+              >
+                {method === "cod" && <span className="w-2.5 h-2.5 bg-[#D4AF37] rounded-full animate-fadeIn" />}
+              </span>
+              <div className="h-6 flex items-center pl-2">
+                <p className="text-gray-700 text-xs font-bold uppercase tracking-widest">
+                  CASH ON DELIVERY
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="w-full text-end mt-8">
+          <div className="w-full text-end pt-4">
             <button
               type="submit"
-              className="bg-black text-white px-16 py-3 text-sm"
+              className="bg-gradient-to-r from-[#D4AF37] to-[#E5C158] hover:shadow-[0_4px_15px_rgba(212,175,55,0.35)] text-black font-bold px-12 py-4 rounded-full transition-all duration-300 w-full text-xs uppercase tracking-widest cursor-pointer border-none"
             >
-              PLACE ORDER
+              Place Order
             </button>
           </div>
         </div>

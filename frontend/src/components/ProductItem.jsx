@@ -99,19 +99,18 @@ const ProductItem = ({
             <p className="text-xs text-gray-500 mt-1">{subCategory}</p>
           )}
           <div className="mt-1 flex flex-wrap items-center gap-1">
-            <p className="text-[15px] font-bold text-gray-800">
+            <p className="text-[15px] font-bold text-gray-800 font-number">
               {currency}
               {price}
             </p>
-            <p className="text-[12px] text-gray-400 line-through">
+            <p className="text-[12px] text-gray-400 line-through font-number">
               {currency}
               {originalPrice}
             </p>
-            <span className="bg-red-100 text-red-600 text-[9px] font-semibold px-2 py-1 rounded-full hover:bg-red-200 transition-all">
+            <span className="bg-red-100 text-red-600 text-[9px] font-semibold px-2 py-1 rounded-full hover:bg-red-200 transition-all font-number">
               20% OFF
             </span>
           </div>
-          <p className="text-xs text-green-600 mt-1">Delivery in 30 mins</p>
         </div>
       </Link>
     </div>

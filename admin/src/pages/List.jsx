@@ -109,7 +109,7 @@ const toggleStockStatus = async (id, inStock) => {
             : "—";
           break;
         case "image":
-          exportItem[field] = item.image?.[0] || "—";
+          exportItem[field] = item.image1 || (Array.isArray(item.image) ? item.image[0] : item.image) || "—";
           break;
         case "date":
           exportItem[field] = new Date(item.date).toLocaleString();
@@ -210,7 +210,7 @@ const toggleStockStatus = async (id, inStock) => {
             <div className="flex items-center gap-4 mb-4">
               <img
                 className="w-20 h-20 rounded-lg object-cover border"
-                src={item.image?.[0] || "https://via.placeholder.com/80"}
+                src={item.image1 || (Array.isArray(item.image) ? item.image[0] : item.image) || "https://via.placeholder.com/80"}
                 alt={item.name}
               />
               <div>

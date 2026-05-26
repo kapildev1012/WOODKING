@@ -20,27 +20,10 @@ const ViewCartBar = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const [offerTime, setOfferTime] = useState(getRandomTime());
-    const [secondsLeft, setSecondsLeft] = useState(offerTime);
     const [showSummary, setShowSummary] = useState(false);
 
     const totalItems = getCartCount?.() || 0;
     const totalAmount = getCartAmount?.() || 0;
-
-    // Countdown timer
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setSecondsLeft((prev) => {
-                if (prev <= 1) {
-                    const newTime = getRandomTime();
-                    setOfferTime(newTime);
-                    return newTime;
-                }
-                return prev - 1;
-            });
-        }, 1000);
-        return () => clearInterval(interval);
-    }, []);
 
     // Auto-close summary when on /cart
     useEffect(() => {
@@ -48,15 +31,6 @@ const ViewCartBar = () => {
             setShowSummary(false);
         }
     }, [location.pathname]);
-
-    const formatTime = (secs) => {
-        const min = Math.floor(secs / 60);
-        const sec = secs % 60;
-        return min >= 1 ? `${min}m ${sec}s left` : `${sec}s left`;
-    };
-
-    const timerPercent = ((offerTime - secondsLeft) / offerTime) * 100;
-    const timerColor = secondsLeft <= 60 ? "text-red-400" : "text-green-400";
 
     const handleCartClick = (e) => {
         e.stopPropagation();
@@ -71,20 +45,39 @@ const ViewCartBar = () => {
     const getCartImages = () => {
         return Object.keys(cartItems)
             .map((id) => products.find((p) => p._id === id))
-            .filter((p) => p?.image)
-            .map((p) => p.image)
+            .filter((p) => p)
+            .map((p) => p.image1 || (Array.isArray(p.image) ? p.image[0] : p.image))
+            .filter(Boolean)
             .slice(0, 3);
     };
 
     const images = getCartImages();
 
+    const getCartDetails = () => {
+        const list = [];
+        for (const itemId in cartItems) {
+            for (const size in cartItems[itemId]) {
+                const qty = cartItems[itemId][size];
+                if (qty > 0) {
+                    const product = products.find((p) => p._id === itemId);
+                    if (product) {
+                        list.push({
+                            ...product,
+                            size,
+                            quantity: qty,
+                        });
+                    }
+                }
+            }
+        }
+        return list;
+    };
+
     const handleBarClick = () => {
         if (totalItems > 0 && location.pathname !== "/cart") {
             setShowSummary((prev) => !prev);
         }
-    };
-
-    return ( <
+    };    return ( <
         AnimatePresence > { /* ⚠️ Hide ViewCartBar on /cart route to avoid redundancy */ } {
             location.pathname !== "/cart" && ( <
                 motion.div onClick = { handleBarClick }
@@ -101,12 +94,12 @@ const ViewCartBar = () => {
                     {
                         left: "50%",
                         padding: "14px 10px 14px 22px",
-                        borderRadius: "100px",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        background: "rgba(0,0,0,0.85)",
+                        borderRadius: "14px",
+                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                        background: "rgba(10, 10, 10, 0.94)",
                         backdropFilter: "blur(20px) saturate(180%)",
                         WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                        boxShadow: "0 4px 30px rgba(0,0,0,0.3)",
+                        boxShadow: "0 10px 40px rgba(0, 0, 0, 0.3)",
                         transition: "all 0.3s ease",
                     }
                 } >
@@ -114,7 +107,7 @@ const ViewCartBar = () => {
                     totalItems === 0 ? (
                         /* ══════════════════════════════════════════
                            EMPTY STATE CAPSULE
-                        ══════════════════════════════════════════ */
+                         ══════════════════════════════════════════ */
                         <
                         div className = "flex items-center justify-between w-full gap-4" >
                         <
@@ -127,7 +120,7 @@ const ViewCartBar = () => {
                         <
                         div className = "text-left" >
                         <
-                        p className = "text-red-400 font-bold text-xs leading-none" >
+                        p className = "text-white font-bold text-xs leading-none" >
                         Cart is empty <
                         /p> <
                         p className = "text-white/40 text-[10px] mt-1 leading-none font-sans" >
@@ -148,7 +141,7 @@ const ViewCartBar = () => {
                                 border: "none",
                                 cursor: "pointer",
                                 marginRight: "8px",
-                            }
+                             }
                         } >
                         Explore <
                         /button> <
@@ -156,7 +149,7 @@ const ViewCartBar = () => {
                     ) : (
                         /* ══════════════════════════════════════════
                            ACTIVE STATE CAPSULE (Navbar Parallel)
-                        ══════════════════════════════════════════ */
+                         ══════════════════════════════════════════ */
                         <
                         div className = "flex items-center justify-between w-full gap-2" > { /* Left: Overlapping item photos */ } <
                         div className = "flex items-center gap-2" >
@@ -181,7 +174,7 @@ const ViewCartBar = () => {
 
                         { /* Divider */ } <
                         div style = {
-                            { width: "1px", height: "20px", background: "rgba(212,175, 55, 0.25)", flexShrink: 0 } }
+                            { width: "1px", height: "20px", background: "rgba(212, 175, 55, 0.25)", flexShrink: 0 } }
                         />
 
                         { /* Center: Cart Info */ } <
@@ -190,26 +183,15 @@ const ViewCartBar = () => {
                         p className = "text-[#D4AF37] text-xs font-black leading-none tracking-wider font-serif" >
                         VIEW CART <
                         /p> <
-                        p className = "text-[10px] text-white/60 truncate leading-none mt-1 font-sans font-medium" > { totalItems } { totalItems === 1 ? "item" : "items" }• { currency } { totalAmount.toLocaleString("en-IN") } <
+                        p className = "text-[10px] text-white truncate leading-none mt-1 font-number font-medium" >
+                        { totalItems } { totalItems === 1 ? "item" : "items" } • <span className="font-semibold">{ currency }{ totalAmount.toLocaleString("en-IN") }</span> <
                         /p> <
                         /div>
 
                         { /* Divider */ } <
                         div style = {
-                            { width: "1px", height: "20px", background: "rgba(212,175, 55, 0.25)", flexShrink: 0 } }
+                            { width: "1px", height: "20px", background: "rgba(212, 175, 55, 0.25)", flexShrink: 0 } }
                         />
-
-                        { /* Right: Countdown Timer */ } <
-                        div className = { `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold border flex-shrink-0 ${
-                  secondsLeft <= 60
-                    ? "bg-red-950/20 border-red-500/50 text-red-300"
-                    : "bg-green-950/20 border-green-500/50 text-green-300"
-                }` } >
-                        <
-                        FaGift size = { 10 }
-                        /> <
-                        span > { formatTime(secondsLeft) } < /span> <
-                        /div>
 
                         { /* Action Button */ } <
                         button onClick = { handleCartClick }
@@ -249,44 +231,43 @@ const ViewCartBar = () => {
                             { duration: 0.3 } }
                         className = "overflow-hidden w-full" >
                         <
-                        div className = "mt-2 mx-1 p-5 text-sm text-white relative rounded-3xl border border-[#D4AF37]/20"
+                        div className = "mt-2 mx-1 p-5 text-sm relative rounded-2xl border border-white/10"
                         style = {
                             {
-                                background: "rgba(18, 14, 11, 0.95)",
+                                background: "rgba(10, 10, 10, 0.95)",
+                                backdropFilter: "blur(20px) saturate(180%)",
+                                WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                                boxShadow: "0 20px 40px rgba(0, 0, 0, 0.4)",
                             }
                         } >
                         <
-                        div className = "absolute -inset-1 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-transparent rounded-3xl blur-md pointer-events-none z-0" / >
+                        div className = "absolute -inset-1 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-transparent rounded-2xl blur-md pointer-events-none z-0" / >
 
                         <
                         div className = "flex items-center justify-between mb-4 z-10 relative" >
                         <
                         div className = "flex items-center gap-2" >
                         <
-                        FaGift className = { secondsLeft <= 60 ? "text-red-400 animate-pulse" : "text-green-400" }
-                        /> <
-                        p className = { `font-bold text-xs ${timerColor} animate-pulse` } > { formatTime(secondsLeft) }
-                        left
-                        for this offer!
+                        FaGift className = "text-white/80" / >
                         <
-                        /p> <
+                        p className = "font-bold text-xs text-white" > Your Cart Summary < /p> <
                         /div> <
-                        span className = "text-[9px] text-[#D4AF37] uppercase tracking-wider font-bold" >
-                        Limited Time Offer <
+                        span className = "text-[9px] text-white/80 uppercase tracking-wider font-bold" >
+                        WoodKing Premium <
                         /span> <
                         /div>
 
                         <
                         div className = "flex items-center justify-between z-10 relative mb-4" >
                         <
-                        p className = "text-white text-xs font-semibold leading-relaxed" > { totalItems } { totalItems === 1 ? "item" : "items" } in cart <
+                        p className = "text-white/80 text-xs font-semibold leading-relaxed" > { totalItems } { totalItems === 1 ? "item" : "items" } in cart <
                         /p> <
                         div className = "relative flex items-center -space-x-2" > {
                             images.map((img, idx) => ( <
                                 img key = { idx }
                                 src = { img }
                                 alt = "Cart Item"
-                                className = "w-6 h-6 rounded-full border border-white/30 shadow object-cover"
+                                className = "w-6 h-6 rounded-full border border-white/20 shadow object-cover"
                                 style = {
                                     { zIndex: 5 - idx } }
                                 />
@@ -295,24 +276,50 @@ const ViewCartBar = () => {
                         /div> <
                         /div>
 
+                        { /* Detailed Cart Item Briefing List */ } <
+                        div className = "space-y-2 mb-4 z-10 relative max-h-[140px] overflow-y-auto pr-1 text-left" > {
+                            getCartDetails().map((item, idx) => ( <
+                                div key = { idx }
+                                className = "flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0" >
+                                <
+                                div className = "flex items-center gap-2 min-w-0" >
+                                <
+                                img src = { item.image1 || (Array.isArray(item.image) ? item.image[0] : item.image) || "https://via.placeholder.com/40" }
+                                alt = { item.name }
+                                className = "w-7 h-7 rounded-md object-cover border border-white/10" /
+                                >
+                                <
+                                div className = "min-w-0 text-left" >
+                                <
+                                p className = "text-white/90 font-medium truncate w-[140px]" > { item.name } < /p> <
+                                p className = "text-white/40 text-[10px] mt-0.5 font-number" > Size: { item.size } • Qty: { item.quantity } < /p> <
+                                /div> <
+                                /div> <
+                                span className = "text-white font-bold font-number" > { currency }{ (item.price * item.quantity).toLocaleString("en-IN") } <
+                                /span> <
+                                /div>
+                            ))
+                        } <
+                        /div>
+
                         <
                         div className = "flex items-center justify-between border-t border-white/5 pt-3 mb-4 z-10 relative" >
                         <
-                        span className = "text-white/40 text-xs" > Cart Total < /span> <
-                        span className = "text-[#D4AF37] font-black text-base font-serif" > { currency } { totalAmount.toLocaleString("en-IN") } <
+                        span className = "text-white/50 text-xs font-semibold" > Cart Total < /span> <
+                        span className = "text-white font-black text-lg font-number" > { currency }{ totalAmount.toLocaleString("en-IN") } <
                         /span> <
                         /div>
 
                         { /* Promo Tags */ } <
                         div className = "flex flex-wrap items-center gap-2 text-[9px] z-10 relative" >
                         <
-                        span className = "bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded-full text-green-300" >
+                        span className = "bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded-full text-green-300 font-medium" >
                         Fast Checkout <
                         /span> <
-                        span className = "bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2 py-0.5 rounded-full text-[#D4AF37]" >
+                        span className = "bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2 py-0.5 rounded-full text-[#D4AF37] font-medium" >
                         Hot Deal <
                         /span> <
-                        span className = "bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full text-sky-200" >
+                        span className = "bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full text-sky-200 font-medium" >
                         Free Advisory Delivery <
                         /span> <
                         /div>

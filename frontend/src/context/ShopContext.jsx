@@ -76,11 +76,16 @@ const ShopContextProvider = ({ children }) => {
     const updatedCart = structuredClone(cartItems);
 
     if (quantity > 0) {
+      if (!updatedCart[itemId]) {
+        updatedCart[itemId] = {};
+      }
       updatedCart[itemId][size] = quantity;
     } else {
-      delete updatedCart[itemId][size];
-      if (Object.keys(updatedCart[itemId]).length === 0) {
-        delete updatedCart[itemId];
+      if (updatedCart[itemId]) {
+        delete updatedCart[itemId][size];
+        if (Object.keys(updatedCart[itemId]).length === 0) {
+          delete updatedCart[itemId];
+        }
       }
     }
 

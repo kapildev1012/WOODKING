@@ -24,21 +24,21 @@ const CartTotal = () => {
       <div className="flex flex-col gap-2 text-sm text-gray-800">
         <div className="flex justify-between">
           <p>Subtotal</p>
-          <p>
+          <p className="font-number">
             {currency} {subtotal.toFixed(2)}
           </p>
         </div>
 
         <div className="flex justify-between">
           <p>Shipping Fee</p>
-          <p>
+          <p className="font-number">
             {currency} {delivery_fee.toFixed(2)}
           </p>
         </div>
 
         <div className="flex justify-between">
           <p>Tax (5%)</p>
-          <p>
+          <p className="font-number">
             {currency} {tax.toFixed(2)}
           </p>
         </div>
@@ -46,7 +46,7 @@ const CartTotal = () => {
         {discount > 0 && (
           <div className="flex justify-between text-green-700 font-medium">
             <span>Offer Applied</span>
-            <span>
+            <span className="font-number">
               - {currency} {discount.toFixed(2)}
             </span>
           </div>
@@ -56,7 +56,7 @@ const CartTotal = () => {
 
         <div className="flex justify-between font-bold text-base">
           <span>Total</span>
-          <span>
+          <span className="font-number text-lg text-gray-900">
             {currency} {(total - discount).toFixed(2)}
           </span>
         </div>
@@ -65,13 +65,13 @@ const CartTotal = () => {
         <div className="mt-4 bg-green-50 border border-green-600 rounded-lg p-3 text-xs text-green-900">
           <p className="font-semibold mb-1">💡 Available Offers:</p>
           <ul className="list-disc list-inside space-y-1">
-            <li className={subtotal > 1000 ? "line-through text-gray-600" : ""}>
+            <li className={subtotal > 1000 ? "line-through text-gray-600 font-number" : "font-number"}>
               Spend ₹1000+ and get ₹30 OFF
             </li>
-            <li className={subtotal > 1500 ? "line-through text-gray-600" : ""}>
+            <li className={subtotal > 1500 ? "line-through text-gray-600 font-number" : "font-number"}>
               Spend ₹1500+ and get ₹50 OFF
             </li>
-            <li className={subtotal > 2000 ? "line-through text-gray-600" : ""}>
+            <li className={subtotal > 2000 ? "line-through text-gray-600 font-number" : "font-number"}>
               Spend ₹2000+ and get ₹100 OFF
             </li>
           </ul>
@@ -81,10 +81,10 @@ const CartTotal = () => {
         <hr className="my-4" />
         <div className="text-xs text-gray-600 space-y-1">
           <p>100% Secure Payment</p>
-          <p>Delivery estimated in 30 minutes</p>
+          <p>Delivery estimated in 3-5 business days</p>
           <p>Easy returns & refunds</p>
           <p>Tax Included: 5%</p>
-          <p>Customer support: +91-89883-10115</p>
+          <p>Customer support: <span className="font-number">+91-89883-10115</span></p>
         </div>
 
         {/* Rating Section */}
