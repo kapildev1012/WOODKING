@@ -93,10 +93,18 @@ const PlaceOrder = () => {
         }
       }
 
+      const subtotal = getCartAmount();
+      const deliveryCharge = subtotal > 0 && subtotal < 200 ? 30 : 0;
+      const tax = +((subtotal + deliveryCharge) * 0.05).toFixed(2);
+      const discount = subtotal > 2000 ? 100 : subtotal > 1500 ? 50 : subtotal > 1000 ? 30 : 0;
+      const finalAmount = subtotal === 0 ? 0 : subtotal + deliveryCharge + tax - discount;
+
       let orderData = {
         address: formData,
         items: orderItems,
-        amount: getCartAmount() + delivery_fee,
+        amount: finalAmount,
+        deliveryCharge: deliveryCharge,
+        discount: discount,
       };
 
       switch (method) {
@@ -151,7 +159,7 @@ const PlaceOrder = () => {
   return (
     <form
       onSubmit={onSubmitHandler}
-      className="flex flex-col md:flex-row justify-between gap-8 pt-5 sm:pt-14 min-h-[80vh] max-w-screen-xl mx-auto px-4 sm:px-6 md:px-8 lg:p-10 text-gray-800"
+      className="flex flex-col md:flex-row justify-between gap-8 pt-8 sm:pt-10 md:pt-12 lg:pt-14 min-h-[80vh] max-w-screen-xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 text-gray-800"
     >
       {/* ------------- Left Side: Shipping Info ---------------- */}
       <div className="flex flex-col gap-4 w-full md:max-w-[480px]">
@@ -247,10 +255,8 @@ const PlaceOrder = () => {
       </div>
 
       {/* ------------- Right Side: Checkout and Payment ------------------ */}
-      <div className="flex-1 lg:max-w-[500px] mt-8 md:mt-0 space-y-8">
-        <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm">
-          <CartTotal />
-        </div>
+      <div className="flex-1 lg:max-w-[500px] mt-8 md:-mt-16 space-y-6">
+        <CartTotal />
 
         <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-6">
           <div className="border-b pb-3">

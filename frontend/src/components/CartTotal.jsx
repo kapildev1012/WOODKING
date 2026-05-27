@@ -61,21 +61,7 @@ const CartTotal = () => {
           </span>
         </div>
 
-        {/* Offer Section */}
-        <div className="mt-4 bg-green-50 border border-green-600 rounded-lg p-3 text-xs text-green-900">
-          <p className="font-semibold mb-1">💡 Available Offers:</p>
-          <ul className="list-disc list-inside space-y-1">
-            <li className={subtotal > 1000 ? "line-through text-gray-600 font-number" : "font-number"}>
-              Spend ₹1000+ and get ₹30 OFF
-            </li>
-            <li className={subtotal > 1500 ? "line-through text-gray-600 font-number" : "font-number"}>
-              Spend ₹1500+ and get ₹50 OFF
-            </li>
-            <li className={subtotal > 2000 ? "line-through text-gray-600 font-number" : "font-number"}>
-              Spend ₹2000+ and get ₹100 OFF
-            </li>
-          </ul>
-        </div>
+
 
         {/* Info Section */}
         <hr className="my-4" />
@@ -88,8 +74,8 @@ const CartTotal = () => {
         </div>
 
         {/* Rating Section */}
-        <div className="mt-6">
-          <p className="text-sm font-semibold text-gray-700 mb-2">
+        <div className="mt-6 pt-5 border-t border-gray-100 bg-amber-50/20 p-4 rounded-xl border border-amber-100/30">
+          <p className="text-[10px] font-black text-[#D4AF37] tracking-[2px] uppercase mb-2">
             Rate Your Cart Experience
           </p>
           <RatingStars />
@@ -110,16 +96,16 @@ const RatingStars = () => {
   };
 
   return (
-    <>
-      <div className="flex gap-1">
+    <div className="space-y-2">
+      <div className="flex gap-2">
         {[1, 2, 3, 4, 5].map((star) => (
           <button
             key={star}
             type="button"
-            className={`text-xl transition-transform duration-200 ${
+            className={`text-2xl transition-all duration-200 focus:outline-none cursor-pointer ${
               (hover || rating) >= star
-                ? "text-yellow-500 scale-110"
-                : "text-gray-400"
+                ? "text-[#D4AF37] scale-110 drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
+                : "text-gray-300 hover:text-gray-400"
             }`}
             onClick={() => handleRating(star)}
             onMouseEnter={() => setHover(star)}
@@ -130,11 +116,12 @@ const RatingStars = () => {
         ))}
       </div>
       {submitted && (
-        <p className="text-green-600 text-xs mt-1 animate-fade-in">
-          Thank you for rating {rating} star{rating > 1 ? "s" : ""}!
+        <p className="text-emerald-700 text-xs font-bold mt-2 animate-fadeIn flex items-center gap-1.5 bg-emerald-50/60 p-2 rounded-lg border border-emerald-100/30 self-start">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+          Thank you for rating us {rating} star{rating > 1 ? "s" : ""}!
         </p>
       )}
-    </>
+    </div>
   );
 };
 

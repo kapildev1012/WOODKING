@@ -418,11 +418,18 @@ const Product = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 lg:p-10 bg-white text-gray-800 max-w-screen-xl mx-auto">
+    <div className="pt-12 pb-4 sm:pt-16 sm:pb-6 md:pt-20 md:pb-8 lg:pt-24 lg:pb-10 px-4 sm:px-6 md:px-8 lg:px-10 bg-white text-gray-800 max-w-screen-xl mx-auto">
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Left: Image Gallery */}
-        <div className="flex flex-col lg:flex-row flex-[1.2] gap-4">
-          <div className="flex lg:flex-col gap-3 overflow-x-auto lg:overflow-y-auto max-h-[400px]">
+        <div className="flex flex-col flex-[1.2] gap-4">
+          <div className="flex-1 flex justify-center items-center">
+            <img
+              src={selectedImage}
+              alt="Selected"
+              className="w-full max-w-[300px] sm:max-w-md md:max-w-xl lg:max-w-2xl rounded-2xl shadow-2xl object-cover transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+          <div className="flex flex-row justify-center gap-3 overflow-x-auto max-h-[120px] py-2">
             {productData.image.map((img, i) => (
               <img
                 key={i}
@@ -432,13 +439,6 @@ const Product = () => {
                 className="w-16 h-20 sm:w-20 sm:h-24 object-cover border rounded cursor-pointer hover:shadow-md flex-shrink-0 transition-transform duration-300 hover:scale-105"
               />
             ))}
-          </div>
-          <div className="flex-1 flex justify-center items-center">
-            <img
-              src={selectedImage}
-              alt="Selected"
-              className="w-full max-w-[300px] sm:max-w-md md:max-w-xl lg:max-w-2xl rounded-2xl shadow-2xl object-cover transition-transform duration-500 hover:scale-105"
-            />
           </div>
         </div>
 

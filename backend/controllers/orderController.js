@@ -18,27 +18,43 @@ if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
     });
 }
 
+const generateInvoiceNumber = () => {
+    // Generate a professional, clean 10-digit numeric invoice number
+    return Math.floor(1000000000 + Math.random() * 9000000000).toString();
+};
+
 // ✅ COD Order
+// Server-side pricing calculation to ensure integrity
+const calculatePricing = (items) => {
+    const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const deliveryCharge = subtotal > 0 && subtotal < 200 ? 30 : 0;
+    const tax = +((subtotal + deliveryCharge) * 0.05).toFixed(2);
+    const discount = subtotal > 2000 ? 100 : subtotal > 1500 ? 50 : subtotal > 1000 ? 30 : 0;
+    const amount = subtotal === 0 ? 0 : +(subtotal + deliveryCharge + tax - discount).toFixed(2);
+    return { subtotal, deliveryCharge, tax, discount, amount };
+};
+
 const placeOrder = async(req, res) => {
     try {
         const {
             userId,
             items,
-            amount,
             address,
             promoCode = "",
-            discount = 0,
-            deliveryCharge = 0,
         } = req.body;
+
+        const pricing = calculatePricing(items);
 
         const newOrder = new orderModel({
             userId,
             items,
             address,
-            amount,
-            discount,
+            amount: pricing.amount,
+            discount: pricing.discount,
+            deliveryCharge: pricing.deliveryCharge,
+            tax: pricing.tax,
             promoCode,
-            deliveryCharge,
+            invoiceNumber: generateInvoiceNumber(),
             paymentMethod: "COD",
             payment: false,
             date: Date.now(),
@@ -60,22 +76,23 @@ const placeOrderStripe = async(req, res) => {
         const {
             userId,
             items,
-            amount,
             address,
             promoCode = "",
-            discount = 0,
-            deliveryCharge = 0,
         } = req.body;
         const { origin } = req.headers;
+
+        const pricing = calculatePricing(items);
 
         const newOrder = new orderModel({
             userId,
             items,
             address,
-            amount,
-            discount,
+            amount: pricing.amount,
+            discount: pricing.discount,
+            deliveryCharge: pricing.deliveryCharge,
+            tax: pricing.tax,
             promoCode,
-            deliveryCharge,
+            invoiceNumber: generateInvoiceNumber(),
             paymentMethod: "Stripe",
             payment: false,
             date: Date.now(),
@@ -86,29 +103,51 @@ const placeOrderStripe = async(req, res) => {
         const line_items = items.map((item) => ({
             price_data: {
                 currency: CURRENCY_CODE,
-                product_data: { name: item.name },
+                product_data: { name: `${item.name} (${item.size})` },
                 unit_amount: item.price * 100,
             },
             quantity: item.quantity,
         }));
 
-        if (deliveryCharge > 0) {
+        if (pricing.deliveryCharge > 0) {
             line_items.push({
                 price_data: {
                     currency: CURRENCY_CODE,
                     product_data: { name: "Delivery Charges" },
-                    unit_amount: deliveryCharge * 100,
+                    unit_amount: pricing.deliveryCharge * 100,
                 },
                 quantity: 1,
             });
         }
 
-        const session = await stripe.checkout.sessions.create({
+        if (pricing.tax > 0) {
+            line_items.push({
+                price_data: {
+                    currency: CURRENCY_CODE,
+                    product_data: { name: "GST (5% Tax)" },
+                    unit_amount: Math.round(pricing.tax * 100),
+                },
+                quantity: 1,
+            });
+        }
+
+        const sessionParams = {
             success_url: `${origin}/verify?success=true&orderId=${newOrder._id}`,
             cancel_url: `${origin}/verify?success=false&orderId=${newOrder._id}`,
             line_items,
             mode: "payment",
-        });
+        };
+
+        if (pricing.discount > 0) {
+            const coupon = await stripe.coupons.create({
+                amount_off: Math.round(pricing.discount * 100),
+                currency: CURRENCY_CODE,
+                duration: "once",
+            });
+            sessionParams.discounts = [{ coupon: coupon.id }];
+        }
+
+        const session = await stripe.checkout.sessions.create(sessionParams);
 
         res.json({ success: true, session_url: session.url });
     } catch (error) {
@@ -148,21 +187,22 @@ const placeOrderRazorpay = async(req, res) => {
         const {
             userId,
             items,
-            amount,
             address,
             promoCode = "",
-            discount = 0,
-            deliveryCharge = 0,
         } = req.body;
+
+        const pricing = calculatePricing(items);
 
         const newOrder = new orderModel({
             userId,
             items,
             address,
-            amount,
-            discount,
+            amount: pricing.amount,
+            discount: pricing.discount,
+            deliveryCharge: pricing.deliveryCharge,
+            tax: pricing.tax,
             promoCode,
-            deliveryCharge,
+            invoiceNumber: generateInvoiceNumber(),
             paymentMethod: "Razorpay",
             payment: false,
             date: Date.now(),
@@ -171,7 +211,7 @@ const placeOrderRazorpay = async(req, res) => {
         await newOrder.save();
 
         const options = {
-            amount: amount * 100,
+            amount: pricing.amount * 100,
             currency: CURRENCY_CODE,
             receipt: newOrder._id.toString(),
         };
@@ -247,6 +287,28 @@ const updateStatus = async(req, res) => {
     }
 };
 
+// 👤 User: Submit Order Rating
+const rateOrder = async(req, res) => {
+    try {
+        const { orderId, rating, comment } = req.body;
+        const { userId } = req.body;
+
+        const order = await orderModel.findOne({ _id: orderId, userId });
+        if (!order) {
+            return res.status(404).json({ success: false, message: "Order not found" });
+        }
+
+        order.rating = Number(rating);
+        order.comment = comment || "";
+        await order.save();
+
+        res.json({ success: true, message: "Rating submitted successfully" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 export {
     placeOrder,
     placeOrderStripe,
@@ -256,4 +318,5 @@ export {
     allOrders,
     userOrders,
     updateStatus,
+    rateOrder,
 };

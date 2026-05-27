@@ -303,26 +303,33 @@ const ViewCartBar = () => {
                         /div>
 
                         <
-                        div className = "flex items-center justify-between border-t border-white/5 pt-3 mb-4 z-10 relative" >
+                        div className = "flex items-center justify-between border-t border-white/5 pt-3 mb-3 z-10 relative" >
                         <
                         span className = "text-white/50 text-xs font-semibold" > Cart Total < /span> <
                         span className = "text-white font-black text-lg font-number" > { currency }{ totalAmount.toLocaleString("en-IN") } <
                         /span> <
                         /div>
 
-                        { /* Promo Tags */ } <
-                        div className = "flex flex-wrap items-center gap-2 text-[9px] z-10 relative" >
+                        { /* Premium Quality & Logistics Badges as styled pills */ } <
+                        div className = "flex flex-row items-center gap-1.5 text-[8px] z-10 relative text-left pb-3 overflow-x-auto scrollbar-none" >
                         <
-                        span className = "bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded-full text-green-300 font-medium" >
-                        Fast Checkout <
-                        /span> <
-                        span className = "bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2 py-0.5 rounded-full text-[#D4AF37] font-medium" >
-                        Hot Deal <
-                        /span> <
-                        span className = "bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full text-sky-200 font-medium" >
-                        Free Advisory Delivery <
-                        /span> <
+                        button className = "bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded-full text-green-300 font-bold tracking-wider flex items-center gap-1 cursor-default hover:bg-green-500/20 transition duration-200 flex-shrink-0" >
+                        <
+                        span className = "w-1 h-1 rounded-full bg-green-400 animate-pulse" / >
+                        Sustainable Wood <
+                        /button> <
+                        button className = "bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2 py-0.5 rounded-full text-[#D4AF37] font-bold tracking-wider flex items-center gap-1 cursor-default hover:bg-[#D4AF37]/20 transition duration-200 flex-shrink-0" >
+                        <
+                        span className = "w-1 h-1 rounded-full bg-[#D4AF37]" / >
+                        Transit Insured <
+                        /button> <
+                        button className = "bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full text-sky-300 font-bold tracking-wider flex items-center gap-1 cursor-default hover:bg-sky-500/20 transition duration-200 flex-shrink-0" >
+                        <
+                        span className = "w-1 h-1 rounded-full bg-sky-400" / >
+                        Secure Checkout <
+                        /button> <
                         /div>
+
 
                         <
                         div className = "pt-5 z-10 relative" >

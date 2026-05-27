@@ -24,14 +24,12 @@ const Cart = () => {
   const freeDeliveryThreshold = 200;
   const isEligibleForFreeDelivery = subtotal >= freeDeliveryThreshold;
 
-  // Discount logic
+  // Canonical pricing formula — matches PlaceOrder.jsx & backend exactly
+  const deliveryFee = isEligibleForFreeDelivery ? 0 : subtotal > 0 ? 30 : 0;
+  const tax = subtotal > 0 ? +((subtotal + deliveryFee) * 0.05).toFixed(2) : 0;
   const discount =
     subtotal > 2000 ? 100 : subtotal > 1500 ? 50 : subtotal > 1000 ? 30 : 0;
-  const bulkDiscount = cartCount >= 115 ? 30 : 0;
-  const deliveryFee = isEligibleForFreeDelivery ? 0 : 30;
-  const totalAfterDiscount = subtotal - discount - bulkDiscount;
-  const tax =
-    subtotal > 0 ? +((totalAfterDiscount + deliveryFee) * 0.05).toFixed(2) : 0;
+  const finalTotal = subtotal === 0 ? 0 : subtotal + deliveryFee + tax - discount;
 
   useEffect(() => {
     if (products.length > 0) {
@@ -47,7 +45,7 @@ const Cart = () => {
   }, [cartItems, products]);
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 lg:p-10 bg-white min-h-screen max-w-screen-xl mx-auto pb-32 text-gray-800">
+    <div className="pt-12 pb-32 sm:pt-16 md:pt-20 lg:pt-24 px-4 sm:px-6 md:px-8 lg:px-10 bg-white min-h-screen max-w-screen-xl mx-auto text-gray-800">
       <div className="text-center text-2xl sm:text-3xl font-serif mb-8">
         <Title text1={"YOUR"} text2={"CART"} />
       </div>
@@ -181,35 +179,7 @@ const Cart = () => {
                 </div>
               )}
 
-              {/* Offers Block */}
-              <div className="border border-[#D4AF37]/30 p-3 rounded-xl bg-[#D4AF37]/5 text-xs space-y-2 mt-4">
-                <p className="font-bold text-[#D4AF37] mb-1 text-[10px] uppercase tracking-wider">
-                  Available Offers
-                </p>
-                <div className="flex justify-between items-center font-number">
-                  <span>₹100 OFF on orders ₹2000+</span>
-                  <span className={subtotal >= 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
-                    {subtotal >= 2000 ? "✓" : ""}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center font-number">
-                  <span>₹50 OFF on orders ₹1500+</span>
-                  <span className={subtotal >= 1500 && subtotal < 2000 ? "text-green-600 font-bold" : "text-gray-400"}>
-                    {subtotal >= 1500 && subtotal < 2000 ? "✓" : ""}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center font-number">
-                  <span>₹30 OFF on orders ₹1000+</span>
-                  <span className={subtotal >= 1000 && subtotal < 1500 ? "text-green-600 font-bold" : "text-gray-400"}>
-                    {subtotal >= 1000 && subtotal < 1500 ? "✓" : ""}
-                  </span>
-                </div>
-                {subtotal < 1000 && (
-                  <p className="text-right text-[10px] text-gray-500 italic mt-1 font-number">
-                    Add ₹{1000 - subtotal} more to unlock first offer
-                  </p>
-                )}
-              </div>
+
 
               <div className="border-t border-gray-100 pt-3 mt-4">
                 <div className="flex justify-between items-center">

@@ -427,88 +427,101 @@ const [topSellingItems, setTopSellingItems] = useState([]);
       </div>
 
       <div className="space-y-6">
-        {currentOrders.map((order, index) => (
-          <div
-            key={index}
-            className="bg-white p-6 rounded-xl shadow-md border border-blue-100"
-          >
-            <div className="flex justify-between items-start">
-              <div className="flex gap-3 items-center">
-                <img
-                  src={getUserAvatar(order.address.firstName)}
-                  className="rounded-full w-10 h-10"
-                  alt="Avatar"
-                />
-                <div>
-                  <p className="font-semibold text-lg text-blue-900">
-                    {order.address.firstName} {order.address.lastName}
-                  </p>
-                  <p className="text-sm text-gray-500">{order.address.email}</p>
-                  <p className="text-sm text-gray-500">{order.address.phone}</p>
-                  <p className="text-sm text-gray-400">
-                    Order ID: #{order.numericId}
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => downloadBill(order._id)}
-                className="mt-2 flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
-              >
-                <FaDownload /> Download Bill
-              </button>
-            </div>
+        {currentOrders.map((order, index) => {
+          const itemsTotal = order.items.reduce(
+            (sum, item) => sum + item.price * item.quantity, 0
+          );
+          const deliveryCharge =
+            typeof order.deliveryCharge === "number"
+              ? order.deliveryCharge
+              : itemsTotal < 200 ? 30 : 0;
+          const discount =
+            itemsTotal > 2000 ? 100 : itemsTotal > 1500 ? 50 : itemsTotal > 1000 ? 30 : 0;
+          const tax = (itemsTotal + deliveryCharge) * 0.05;
+          const totalPayable = itemsTotal + deliveryCharge + tax - discount;
 
-            {/* Order Items */}
-            <div className="max-h-32 overflow-y-auto border-t border-b py-3 mt-4 space-y-2">
-              {order.items.map((item, i) => (
-                <div key={i} className="flex justify-between items-center">
-                  <div className="flex gap-3 items-center">
-                    <img
-                      src={item.image || "https://via.placeholder.com/40"}
-                      className="w-10 h-10 rounded"
-                      alt="Product"
-                    />
-                    <div className="text-sm">
-                      <p>
-                        {item.name} x {item.quantity} ({item.size})
-                      </p>
-                    </div>
+          return (
+            <div
+              key={index}
+              className="bg-white p-6 rounded-xl shadow-md border border-blue-100"
+            >
+              <div className="flex justify-between items-start">
+                <div className="flex gap-3 items-center">
+                  <img
+                    src={getUserAvatar(order.address.firstName)}
+                    className="rounded-full w-10 h-10"
+                    alt="Avatar"
+                  />
+                  <div>
+                    <p className="font-semibold text-lg text-blue-900">
+                      {order.address.firstName} {order.address.lastName}
+                    </p>
+                    <p className="text-sm text-gray-500">{order.address.email}</p>
+                    <p className="text-sm text-gray-500">{order.address.phone}</p>
+                    <p className="text-sm text-gray-400">
+                      Order ID: #{order.numericId}
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-4 mt-4">
-              {/* Column 1 */}
-              <div className="text-sm text-gray-600 space-y-1">
-                <p> Items: {order.items.length}</p>
-                <p> Payment: {order.payment ? "Done" : "Pending"}</p>
-                <p> Source: Web</p>
+                <button
+                  onClick={() => downloadBill(order._id)}
+                  className="mt-2 flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                >
+                  <FaDownload /> Download Bill
+                </button>
               </div>
 
-              {/* Column 2 */}
-              <div className="text-sm text-gray-600 space-y-1">
-                <p>
-                  {order.address.city}, {order.address.country}
-                </p>
-                <p>Ordered: {new Date(order.date).toLocaleString("en-IN")}</p>
-                <p>
-                  ETD:{" "}
-                  {new Date(
-                    new Date(order.date).getTime() + 30 * 60 * 1000
-                  ).toLocaleString("en-IN")}
-                </p>
-                {order.amount < 200 && (
-                  <p className="text-red-500 font-medium">Delivery: ₹30</p>
-                )}
+              {/* Order Items */}
+              <div className="max-h-32 overflow-y-auto border-t border-b py-3 mt-4 space-y-2">
+                {order.items.map((item, i) => (
+                  <div key={i} className="flex justify-between items-center">
+                    <div className="flex gap-3 items-center">
+                      <img
+                        src={item.image || "https://via.placeholder.com/40"}
+                        className="w-10 h-10 rounded"
+                        alt="Product"
+                      />
+                      <div className="text-sm">
+                        <p>
+                          {item.name} x {item.quantity} ({item.size})
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Column 3 */}
-              <div className="flex flex-col gap-2 items-end">
-                <p className="font-semibold text-lg text-gray-800">
-                  Total: {currency}
-                  {order.amount + (order.amount < 200 ? 30 : 0)}
-                </p>
+              <div className="grid md:grid-cols-3 gap-4 mt-4">
+                {/* Column 1 */}
+                <div className="text-sm text-gray-600 space-y-1">
+                  <p> Items: {order.items.length}</p>
+                  <p> Payment: {order.payment ? "Done" : "Pending"}</p>
+                  <p> Source: Web</p>
+                </div>
+
+                {/* Column 2 */}
+                <div className="text-sm text-gray-600 space-y-1">
+                  <p>
+                    {order.address.city}, {order.address.country}
+                  </p>
+                  <p>Ordered: {new Date(order.date).toLocaleString("en-IN")}</p>
+                  <p>
+                    ETD:{" "}
+                    {new Date(
+                      new Date(order.date).getTime() + 30 * 60 * 1000
+                    ).toLocaleString("en-IN")}
+                  </p>
+                  {deliveryCharge > 0 && (
+                    <p className="text-red-500 font-medium">Delivery: {currency}{deliveryCharge}</p>
+                  )}
+                </div>
+
+                {/* Column 3 */}
+                <div className="flex flex-col gap-2 items-end">
+                  <p className="font-semibold text-lg text-gray-800">
+                    Total: {currency}
+                    {totalPayable.toFixed(2)}
+                  </p>
                 <span
                   className={`px-3 py-1 text-sm rounded-full ${getStatusColor(
                     order.status
@@ -529,6 +542,37 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                 </select>
               </div>
             </div>
+
+            {/* ⭐️ Customer Rating Section */}
+            {order.rating > 0 && (
+              <div className="mt-4 pt-3 border-t border-dashed border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-2 bg-amber-50/40 p-3 rounded-lg border border-amber-200/50">
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-bold text-amber-800 uppercase tracking-wider">
+                    Customer Experience Review:
+                  </span>
+                  <div className="flex gap-0.5">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <span
+                        key={star}
+                        className={`text-base ${
+                          star <= order.rating ? "text-yellow-500" : "text-gray-300"
+                        }`}
+                      >
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  <span className="bg-amber-100 text-amber-900 text-xs px-2 py-0.5 rounded-full font-bold">
+                    {order.rating} / 5
+                  </span>
+                </div>
+                {order.comment && (
+                  <p className="text-gray-700 text-sm italic bg-white px-3 py-1 rounded-md border border-gray-100 shadow-sm flex-1 md:max-w-[60%] text-left">
+                    "{order.comment}"
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Hidden Bill for PDF */}
             <div style={{ position: "absolute", left: "-9999px" }}>
@@ -671,7 +715,8 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                   );
                   const delivery = subtotal < 200 ? 30 : 0;
                   const tax = (subtotal + delivery) * 0.05;
-                  const total = subtotal + delivery + tax;
+                  const discount = subtotal > 2000 ? 100 : subtotal > 1500 ? 50 : subtotal > 1000 ? 30 : 0;
+                  const total = subtotal + delivery + tax - discount;
 
                   return (
                     <>
@@ -715,6 +760,22 @@ const [topSellingItems, setTopSellingItems] = useState([]);
                           {tax.toFixed(2)}
                         </span>
                       </div>
+
+                      {discount > 0 && (
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            color: "#16a34a",
+                          }}
+                        >
+                          <span>Offer Applied</span>
+                          <span style={{ fontWeight: "bold" }}>
+                            - {currency}
+                            {discount.toFixed(2)}
+                          </span>
+                        </div>
+                      )}
 
                       <div
                         style={{

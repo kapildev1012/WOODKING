@@ -6,7 +6,7 @@ const About = () => {
   return (
     <div className="bg-white min-h-screen">
       {/* Page Title */}
-      <div className="text-center pt-6 pb-4">
+      <div className="text-center pt-20 sm:pt-24 md:pt-20 lg:pt-24 pb-4">
         <div className="text-3xl font-serif">
           <Title text1={"ABOUT"} text2={"US"} />
         </div>
@@ -36,17 +36,17 @@ const About = () => {
             Elevating Mountain Architecture with Timeless Precision
           </h3>
           <p className="text-sm leading-relaxed text-gray-600">
-            Welcome to WoodKing, your ultimate destination for premium 
-            mountain construction and luxury architectural materials! We are dedicated 
+            Welcome to WoodKing, your ultimate destination for premium
+            mountain construction and luxury architectural materials! We are dedicated
             to providing our clients with a seamless building experience by offering a wide
-            range of high-quality products, from structural steel and cement to imported 
+            range of high-quality products, from structural steel and cement to imported
             Deodar wood and premium modular kitchens.
           </p>
           <p className="text-sm leading-relaxed text-gray-600">
-            At WoodKing, we strive to deliver exceptional structural integrity, a vast 
-            selection of interior finishes, and superior service. Since our inception, 
-            we've worked tirelessly to curate a diverse selection of high-quality building 
-            materials that cater to every architectural preference, from foundational strength 
+            At WoodKing, we strive to deliver exceptional structural integrity, a vast
+            selection of interior finishes, and superior service. Since our inception,
+            we've worked tirelessly to curate a diverse selection of high-quality building
+            materials that cater to every architectural preference, from foundational strength
             to aesthetic beauty.
           </p>
 
@@ -55,7 +55,7 @@ const About = () => {
               Our Mission
             </span>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-              To empower creators and homeowners with unmatched choice, ultimate durability, 
+              To empower creators and homeowners with unmatched choice, ultimate durability,
               and professional confidence throughout the entire architectural journey.
             </p>
           </div>
@@ -114,7 +114,7 @@ const About = () => {
             Exceptional Service
           </h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Our team of dedicated design and structural specialists is here to assist 
+            Our team of dedicated design and structural specialists is here to assist
             you at every phase, ensuring complete satisfaction.
           </p>
         </div>
