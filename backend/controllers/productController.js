@@ -167,7 +167,7 @@ const listProducts = async(req, res) => {
         res.status(200).json({ success: true, products: mappedProducts });
     } catch (error) {
         console.error("List Products Error:", error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: "Something went wrong" });
     }
 };
 
@@ -183,7 +183,7 @@ const removeProduct = async(req, res) => {
         res.status(200).json({ success: true, message: "Product removed successfully." });
     } catch (error) {
         console.error("Remove Product Error:", error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: "Something went wrong" });
     }
 };
 
@@ -203,7 +203,7 @@ const singleProduct = async(req, res) => {
         res.status(200).json({ success: true, product: mapProduct(product) });
     } catch (error) {
         console.error("Single Product Error:", error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: "Something went wrong" });
     }
 };
 
@@ -218,7 +218,7 @@ const updateStock = async(req, res) => {
         res.status(200).json({ success: true, message: "Stock status updated successfully." });
     } catch (error) {
         console.error("Update Stock Error:", error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: "Something went wrong" });
     }
 };
 

@@ -10,6 +10,7 @@ const Verify = () => {
 
   const success = searchParams.get("success");
   const orderId = searchParams.get("orderId");
+  const sessionId = searchParams.get("session_id");
 
   const verifyPayment = async () => {
     try {
@@ -19,7 +20,7 @@ const Verify = () => {
 
       const response = await axios.post(
         backendUrl + "/api/order/verifyStripe",
-        { success, orderId },
+        { success, orderId, session_id: sessionId },
         { headers: { token } }
       );
 

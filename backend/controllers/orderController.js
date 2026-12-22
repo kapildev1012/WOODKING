@@ -1,6 +1,7 @@
 // ✅ Updated orderController.js with promoCode, discount, and deliveryCharge support
 
 import orderModel from "../models/orderModel.js";
+import productModel from "../models/productModel.js";
 import userModel from "../models/userModel.js";
 import Stripe from "stripe";
 import Razorpay from "razorpay";
@@ -9,6 +10,23 @@ const CURRENCY_CODE = "INR";
 const DELIVERY_CHARGE = 10;
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+// Never trust prices/quantities sent by the browser: rebuild every cart line from the database.
+const repriceItems = async (items) => {
+    const bad = (m) => Object.assign(new Error(m), { status: 400 });
+    if (!Array.isArray(items) || items.length === 0 || items.length > 100) throw bad("Invalid cart");
+    const out = [];
+    for (const item of items) {
+        const product = item && item._id ? await productModel.findById(item._id) : null;
+        const price = Number(product?.price);
+        const quantity = Math.floor(Number(item?.quantity));
+        if (!product || !Number.isFinite(price) || price < 0 || !Number.isFinite(quantity) || quantity < 1 || quantity > 100) {
+            throw bad("Invalid cart item");
+        }
+        out.push({ ...item, price, quantity });
+    }
+    return out;
+};
 
 let razorpayInstance = null;
 if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
@@ -38,10 +56,11 @@ const placeOrder = async(req, res) => {
     try {
         const {
             userId,
-            items,
+            items: clientItems,
             address,
             promoCode = "",
         } = req.body;
+        const items = await repriceItems(clientItems);
 
         const pricing = calculatePricing(items);
 
@@ -66,7 +85,7 @@ const placeOrder = async(req, res) => {
         res.json({ success: true, message: "Order placed via COD" });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -75,10 +94,11 @@ const placeOrderStripe = async(req, res) => {
     try {
         const {
             userId,
-            items,
+            items: clientItems,
             address,
             promoCode = "",
         } = req.body;
+        const items = await repriceItems(clientItems);
         const { origin } = req.headers;
 
         const pricing = calculatePricing(items);
@@ -132,7 +152,8 @@ const placeOrderStripe = async(req, res) => {
         }
 
         const sessionParams = {
-            success_url: `${origin}/verify?success=true&orderId=${newOrder._id}`,
+            success_url: `${origin}/verify?success=true&orderId=${newOrder._id}&session_id={CHECKOUT_SESSION_ID}`,
+            metadata: { orderId: newOrder._id.toString() },
             cancel_url: `${origin}/verify?success=false&orderId=${newOrder._id}`,
             line_items,
             mode: "payment",
@@ -152,25 +173,41 @@ const placeOrderStripe = async(req, res) => {
         res.json({ success: true, session_url: session.url });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
 // ✅ Stripe Verification
 const verifyStripe = async(req, res) => {
-    const { orderId, success, userId } = req.body;
+    const { orderId, success, userId, session_id } = req.body;
     try {
+        const order = await orderModel.findById(orderId);
+        // Only the order's owner can verify it (previously any user could mark/delete any order)
+        if (!order || String(order.userId) !== String(userId)) {
+            return res.status(404).json({ success: false, message: "Order not found" });
+        }
+
         if (success === "true") {
+            if (order.payment) return res.json({ success: true }); // idempotent
+            if (!session_id) return res.status(400).json({ success: false, message: "Missing payment session" });
+
+            // Ask Stripe (not the browser) whether this exact order was paid
+            const session = await stripe.checkout.sessions.retrieve(session_id);
+            if (session.payment_status !== "paid" || session.metadata?.orderId !== String(order._id)) {
+                return res.status(400).json({ success: false, message: "Payment not verified" });
+            }
+
             await orderModel.findByIdAndUpdate(orderId, { payment: true });
             await userModel.findByIdAndUpdate(userId, { cartData: {} });
-            res.json({ success: true });
-        } else {
-            await orderModel.findByIdAndDelete(orderId);
-            res.json({ success: false });
+            return res.json({ success: true });
         }
+
+        // Cancelled checkout: remove only the caller's own UNPAID order
+        if (!order.payment) await orderModel.findByIdAndDelete(orderId);
+        return res.json({ success: false });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(500).json({ success: false, message: "Payment verification failed" });
     }
 };
 
@@ -186,10 +223,11 @@ const placeOrderRazorpay = async(req, res) => {
     try {
         const {
             userId,
-            items,
+            items: clientItems,
             address,
             promoCode = "",
         } = req.body;
+        const items = await repriceItems(clientItems);
 
         const pricing = calculatePricing(items);
 
@@ -228,7 +266,7 @@ const placeOrderRazorpay = async(req, res) => {
         });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -248,7 +286,7 @@ const verifyRazorpay = async(req, res) => {
         }
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -259,7 +297,7 @@ const allOrders = async(req, res) => {
         res.json({ success: true, orders });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -271,7 +309,7 @@ const userOrders = async(req, res) => {
         res.json({ success: true, orders });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -283,7 +321,7 @@ const updateStatus = async(req, res) => {
         res.json({ success: true, message: "Status Updated" });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
@@ -305,7 +343,7 @@ const rateOrder = async(req, res) => {
         res.json({ success: true, message: "Rating submitted successfully" });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: error.message });
+        res.status(error.status || 500).json({ success: false, message: error.status ? error.message : "Something went wrong" });
     }
 };
 
